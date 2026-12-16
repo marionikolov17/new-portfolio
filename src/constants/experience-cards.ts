@@ -2,12 +2,30 @@ import dedent from 'dedent';
 
 export const experienceCards = [
   {
-    period: 'JAN 2026 - PRESENT',
-    jobTitle: 'Associate Developer',
+    period: 'OCT 2026 - PRESENT',
+    jobTitle: 'AI Application Engineer',
     companyName: '@SAP',
     companyLink: 'https://www.sap.com',
     description: dedent`
             Building Enterprise AI solutions for customers.
+    `,
+    technologies: [],
+  },
+  {
+    period: 'JAN 2026 - SEP 2026',
+    jobTitle: 'Associate Developer',
+    companyName: '@SAP',
+    companyLink: 'https://www.sap.com',
+    description: dedent`
+            Designed and built the core AI pipeline for a large-scale enterprise AI solution. <br /> <br />
+            Won the “Best Prototype” award at SAP Innoweeks 2026 for a custom AI use case. 
+            Participated in customer workshops and process analysis, contributed significantly to the solution design and architecture, 
+            and built the working prototype. <br /> <br />
+             Designed an end-to-end solution for a customer AI use case, 
+             covering business process analysis, solution architecture, UI/UX design, 
+             technical feasibility, and implementation planning. <br /> <br />
+             Led knowledge-sharing sessions on agentic AI engineering, development practices, and best practices.
+
     `,
     technologies: [
       'SAP BTP',
