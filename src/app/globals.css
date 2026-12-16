@@ -1,69 +1,58 @@
 @import 'tailwindcss';
+
+/*
+ * Design tokens — see DESIGN.md.
+ * Components reference these semantic names only (bg-surface, text-fg-muted,
+ * text-accent, ...). Never use raw palette colors such as blue-500 or gray-700.
+ */
 @theme {
-  /* Background colors */
-  --color-background-100: #2a2a2a;
-  --color-background-200: #242424;
-  --color-background-300: #1e1e1e;
-  --color-background-400: #171717;
-  --color-background-500: #121212;
-  --color-background-600: #0d0d0d;
-  --color-background-700: #080808;
-  --color-background-800: #050505;
-  --color-background-900: #000000;
-  /* Primary text colors */
-  --color-primary-text-100: #ffffff;
-  --color-primary-text-200: #f5f5f5;
-  --color-primary-text-300: #ebebeb;
-  --color-primary-text-400: #e5e5e5;
-  --color-primary-text-500: #e0e0e0;
-  --color-primary-text-600: #d4d4d4;
-  --color-primary-text-700: #c8c8c8;
-  --color-primary-text-800: #bcbcbc;
-  --color-primary-text-900: #b0b0b0;
-  /* Secondary text colors */
-  --color-secondary-text-100: #e0e0e0;
-  --color-secondary-text-200: #d0d0d0;
-  --color-secondary-text-300: #c0c0c0;
-  --color-secondary-text-400: #b8b8b8;
-  --color-secondary-text-500: #b0b0b0;
-  --color-secondary-text-600: #a8a8a8;
-  --color-secondary-text-700: #a0a0a0;
-  --color-secondary-text-800: #989898;
-  --color-secondary-text-900: #909090;
-  /* Border colors */
-  --color-border-100: #666666;
-  --color-border-200: #5c5c5c;
-  --color-border-300: #525252;
-  --color-border-400: #484848;
-  --color-border-500: #444444;
-  --color-border-600: #404040;
-  --color-border-700: #363636;
-  --color-border-800: #2c2c2c;
-  --color-border-900: #222222;
-  /* Accent colors */
-  --color-accent-100: #b8b8b8;
-  --color-accent-200: #b0b0b0;
-  --color-accent-300: #a8a8a8;
-  --color-accent-400: #909090;
-  --color-accent-500: #888888;
-  --color-accent-600: #808080;
-  --color-accent-700: #787878;
-  --color-accent-800: #707070;
-  --color-accent-900: #686868;
+  /* Surfaces, from back to front */
+  --color-canvas: #121212;
+  --color-surface: #171717;
+  --color-surface-raised: #1e1e1e;
+  --color-surface-hover: #242424;
+
+  /* Lines */
+  --color-border: #2c2c2c;
+  --color-border-strong: #444444;
+
+  /* Text */
+  --color-fg: #ebebeb; /* headings, emphasis */
+  --color-fg-muted: #b8b8b8; /* body copy */
+  --color-fg-subtle: #909090; /* meta: dates, captions, hints */
+
+  /* Accent — links, primary actions, highlights. Use sparingly. */
+  --color-accent: #60a5fa;
+  --color-accent-hover: #93c5fd;
+  --color-accent-strong: #2563eb; /* filled backgrounds (white text on top) */
+  --color-accent-strong-hover: #1d4ed8;
+  --color-accent-soft: rgb(96 165 250 / 0.1);
 }
 
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) var(--color-canvas);
 }
 
-body::-webkit-scrollbar {
-  display: none;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-.scrollbar-hidden::-webkit-scrollbar {
-  display: none;
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-fg-muted);
 }
 
+::selection {
+  background-color: var(--color-accent-strong);
+  color: white;
+}
+
+/* Animated burger icon (components/site/burger-menu-icon.tsx) */
 .menu {
   background-color: transparent;
   border: none;
@@ -74,151 +63,29 @@ body::-webkit-scrollbar {
 
 .line {
   fill: none;
-  stroke: white;
+  stroke: var(--color-fg);
   stroke-width: 6;
   transition:
     stroke-dasharray 600ms cubic-bezier(0.4, 0, 0.2, 1),
     stroke-dashoffset 600ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.line1 {
+.line1,
+.line3 {
   stroke-dasharray: 60 207;
-  stroke-width: 6;
 }
 
 .line2 {
   stroke-dasharray: 60 60;
-  stroke-width: 6;
 }
 
-.line3 {
-  stroke-dasharray: 60 207;
-  stroke-width: 6;
-}
-
-.opened .line1 {
+.opened .line1,
+.opened .line3 {
   stroke-dasharray: 90 207;
   stroke-dashoffset: -134;
-  stroke-width: 6;
 }
 
 .opened .line2 {
   stroke-dasharray: 1 60;
   stroke-dashoffset: -30;
-  stroke-width: 6;
-}
-
-.opened .line3 {
-  stroke-dasharray: 90 207;
-  stroke-dashoffset: -134;
-  stroke-width: 6;
-}
-
-.arrow {
-  animation: arrow-right 2s infinite;
-}
-
-@keyframes arrow-right {
-  0% {
-    transform: translateX(0);
-  }
-  50% {
-    transform: translateX(20px);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-@keyframes fade-in-up {
-  0% {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fade-in-left {
-  0% {
-    opacity: 0;
-    transform: translateX(-30px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes timeline-grow {
-  0% {
-    height: 0;
-  }
-  100% {
-    height: 100%;
-  }
-}
-
-@keyframes pulse-glow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(59, 130, 246, 0);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fade-in-up 0.6s ease-out forwards;
-}
-
-.animate-fade-in-left {
-  animation: fade-in-left 0.6s ease-out forwards;
-}
-
-.animate-timeline-grow {
-  animation: timeline-grow 1.5s ease-out forwards;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 2s infinite;
-}
-
-/* Mobile-optimized animations */
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes fadeInScale {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Optimize animations for mobile */
-
-@media (max-width: 768px) {
-  * {
-    animation-duration: 0.3s !important;
-  }
-  .motion-reduce {
-    animation: none !important;
-    transition: none !important;
-  }
 }

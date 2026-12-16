@@ -29,14 +29,13 @@ export default function useFloatingBackground() {
     renderer.setClearColor(0x000000, 0); // Transparent background
     containerRef.current.appendChild(renderer.domElement);
 
-    // Monochromatic color palette from theme
-    const colors = [
-      0xb8b8b8, // --color-accent-100
-      0xa8a8a8, // --color-accent-300
-      0x888888, // --color-accent-500
-      0x686868, // --color-accent-900
-      0x525252, // --color-border-300
-    ];
+    // Neutral greys that sit between --color-fg-muted and --color-border-strong
+    const colors = [0xb8b8b8, 0xa8a8a8, 0x888888, 0x686868, 0x525252];
+
+    // With "reduce motion" enabled, render the scene once and keep it still.
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
 
     // Create floating elements - using only simple shapes
     const elements: THREE.Mesh[] = [];
@@ -120,10 +119,16 @@ export default function useFloatingBackground() {
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (reduceMotion) renderer.render(scene, camera);
     };
 
     window.addEventListener('resize', handleResize);
-    animate();
+    if (reduceMotion) {
+      renderer.render(scene, camera);
+      sceneRef.current = { animationId: 0, renderer };
+    } else {
+      animate();
+    }
 
     // Cleanup
     return () => {
