@@ -40,9 +40,9 @@ export const experienceCards = [
     companyLink: 'https://www.nibnab.ai',
     description: [
       'Developed AI products for consulting clients.',
-      "Built multiple MVP's.",
+      'Built multiple MVPs.',
       'Worked on complex RAG and Agentic systems and pipelines.',
-      'Actively participated in fundraising, competition research and competitivness analysis.',
+      'Actively participated in fundraising, competition research and competitiveness analysis.',
     ],
     technologies: [
       'TypeScript',
