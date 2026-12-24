@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef } from 'react';
 import type { IconType } from 'react-icons';
 import {
   IoBriefcaseOutline,
-  IoCodeOutline,
   IoGitBranchOutline,
   IoHomeOutline,
   IoInformationCircleOutline,
@@ -22,7 +21,6 @@ const navItems: { href: string; label: string; Icon: IconType }[] = [
   { href: '/#about', label: 'About Me', Icon: IoInformationCircleOutline },
   { href: '/#awards', label: 'Awards', Icon: IoTrophyOutline },
   { href: '/#experience', label: 'Experience', Icon: IoBriefcaseOutline },
-  { href: '/#projects', label: 'Projects', Icon: IoCodeOutline },
   { href: '/#contact', label: 'Contact', Icon: IoMailOutline },
 ];
 

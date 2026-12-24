@@ -61,7 +61,7 @@ export default function HeroSection() {
 
           <motion.div variants={fadeUp} className="mt-8">
             <ButtonLink href="#about">
-              Explore My Work
+              More About Me
               <IoArrowForward
                 aria-hidden
                 className="transition-transform duration-200 group-hover:translate-x-1"

@@ -8,7 +8,7 @@ import { ButtonLink } from '@/components/ui/button';
 export default function ContactSection() {
   return (
     <Section id="contact">
-      <SectionHeader title="Get In Touch" index="05" />
+      <SectionHeader title="Get In Touch" index="04" />
 
       <Reveal className="flex flex-col items-center gap-y-8 text-center">
         <p className="text-4xl leading-tight font-bold text-fg md:text-5xl lg:text-6xl">
