@@ -10,22 +10,20 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
-const description =
-  'Mario Nikolov is a passionate Software Developer specializing in modern web technologies including React, Next.js, TypeScript, and Node.js. Building scalable applications and innovative solutions.';
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: 'Mario Nikolov - Software Developer',
     template: '%s | Mario Nikolov',
   },
-  description,
+  description: site.description,
   creator: site.name,
   publisher: site.name,
   authors: [{ name: site.name }],
   keywords: [
     'Mario Nikolov',
     'Software Engineer',
+    'AI Engineer',
     'Full Stack Developer',
     'Frontend Developer',
     'Backend Developer',
@@ -37,9 +35,7 @@ export const metadata: Metadata = {
     'Web Developer',
     'Portfolio',
     'Bulgaria Developer',
-    'Nibnab.ai',
-    'Silencerer',
-    'Strangram',
+    'SAP',
     'Modern Web Applications',
     'Scalable Solutions',
   ],
@@ -63,7 +59,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     title: 'Mario Nikolov - Software Developer',
-    description,
+    description: site.description,
     url: site.url,
     siteName: 'Mario Nikolov Portfolio',
     images: [
@@ -79,8 +75,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Mario Nikolov - Software Developer',
-    description:
-      'Passionate Software Developer building scalable applications with modern web technologies.',
+    description: site.description,
     images: ['/images/opengraph.png'],
     creator: '@marionikolov',
   },

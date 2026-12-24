@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { IoArrowForward } from 'react-icons/io5';
 import useFloatingBackground from '@/hooks/useFloatingBackground';
 import { fadeUp, stagger } from '@/lib/motion';
+import { site } from '@/constants/site';
 import Container from '@/components/ui/container';
 import { ButtonLink } from '@/components/ui/button';
 
@@ -54,9 +55,7 @@ export default function HeroSection() {
             variants={fadeUp}
             className="mt-2 max-w-xl text-lg leading-relaxed text-fg-subtle sm:mt-4"
           >
-            I specialize in designing and developing complex systems and
-            applications. I always try to look for what is happening behind the
-            scenes, creating scalable solutions that make a difference.
+            {site.description}
           </motion.p>
 
           <motion.div variants={fadeUp} className="mt-8">
