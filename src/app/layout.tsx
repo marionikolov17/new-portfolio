@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
-import { GoogleAnalytics } from '@next/third-parties/google';
 import { Analytics } from '@vercel/analytics/next';
 import StructuredData from '@/components/structured-data';
 import SiteShell from '@/components/site/site-shell';
@@ -99,7 +98,6 @@ export default function RootLayout({
           <SiteShell>{children}</SiteShell>
         </Providers>
       </body>
-      <GoogleAnalytics gaId="G-7FT4SKCCVV" />
       <Analytics />
     </html>
   );
