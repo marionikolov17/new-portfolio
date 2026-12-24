@@ -57,13 +57,16 @@ pills `rounded-full`.
 Site chrome (header, navigation, side rails, footer) lives in
 `src/components/site`. Page-specific sections live in `src/components/<page>`.
 
-## Motion (`src/lib/motion.ts`)
+## Motion (CSS, no animation library)
 
-- Easing: `ease` (`[0.25, 0.25, 0, 1]`). Durations: `fast` 0.2s, `base` 0.4s,
-  `slow` 0.6s. CSS hover transitions use `duration-200`.
-- Entrance: `fadeUp` (via `Reveal`), or `stagger()` + `fadeUp` for sequences.
-- `MotionConfig reducedMotion="user"` in `app/providers.tsx` covers framer-motion.
-  Anything else that animates (CSS, three.js) must check the media query itself.
+- Easing: `cubic-bezier(0.25, 0.25, 0, 1)`. Entrances take 600ms; CSS hover
+  transitions use `duration-200`.
+- Above the fold: `motion-safe:animate-fade-up` (`globals.css`), staggered with
+  `[animation-delay:100ms]`.
+- Below the fold: `Reveal`. Content is visible in the server HTML and is only
+  hidden once JavaScript is running.
+- Respect `prefers-reduced-motion`: use the `motion-safe:` variant in CSS and
+  check the media query in JavaScript.
 
 ## Server vs client
 
