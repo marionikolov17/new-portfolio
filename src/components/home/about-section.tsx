@@ -11,8 +11,8 @@ export default function AboutSection() {
         <Reveal className="flex max-w-full grow flex-col gap-y-6 text-lg leading-relaxed md:max-w-[58%]">
           <p>
             Hello! I am{' '}
-            <span className="font-semibold text-fg">Mario Nikolov</span>, a
-            software developer at <span className="text-accent">SAP</span>. I
+            <span className="font-semibold text-fg">Mario Nikolov</span>, an AI
+            Application Engineer at <span className="text-accent">SAP</span>. I
             build custom{' '}
             <span className="text-accent">enterprise applications</span> and{' '}
             <span className="text-accent">agentic systems</span> that bring AI

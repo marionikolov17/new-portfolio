@@ -10,10 +10,12 @@ import './globals.css';
 
 const inter = Inter({ subsets: ['latin'] });
 
+const title = `${site.name} - ${site.role}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Mario Nikolov - Software Developer',
+    default: title,
     template: '%s | Mario Nikolov',
   },
   description: site.description,
@@ -22,6 +24,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   keywords: [
     'Mario Nikolov',
+    'AI Application Engineer',
     'Software Engineer',
     'AI Engineer',
     'Full Stack Developer',
@@ -58,23 +61,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title: 'Mario Nikolov - Software Developer',
+    title,
     description: site.description,
     url: site.url,
     siteName: 'Mario Nikolov Portfolio',
     images: [
       {
         url: '/images/opengraph.png',
-        width: 1200,
-        height: 630,
-        alt: 'Mario Nikolov - Software Developer Portfolio',
+        width: 1920,
+        height: 1080,
+        alt: `${title} Portfolio`,
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Mario Nikolov - Software Developer',
+    title,
     description: site.description,
     images: ['/images/opengraph.png'],
     creator: '@marionikolov',

@@ -1,4 +1,3 @@
-import Script from 'next/script';
 import { site } from '@/constants/site';
 
 export default function StructuredData() {
@@ -6,7 +5,7 @@ export default function StructuredData() {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Mario Nikolov',
-    jobTitle: 'AI Application Engineer',
+    jobTitle: site.role,
     description: site.description,
     url: 'https://www.marionikolovdev.com',
     image: 'https://www.marionikolovdev.com/images/mario-for-portfolio.png',
@@ -58,10 +57,12 @@ export default function StructuredData() {
   };
 
   return (
-    <Script
-      id="structured-data"
+    <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{
+        // Escape "<" so the data can never close the script tag.
+        __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
+      }}
     />
   );
 }
