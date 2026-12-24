@@ -79,7 +79,6 @@ export const metadata: Metadata = {
     title,
     description: site.description,
     images: ['/images/opengraph.png'],
-    creator: '@marionikolov',
   },
 };
 

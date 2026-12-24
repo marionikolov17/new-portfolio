@@ -2,6 +2,7 @@ import { IoArrowUp } from 'react-icons/io5';
 import { site } from '@/constants/site';
 import Container from '@/components/ui/container';
 import { ButtonLink } from '@/components/ui/button';
+import SmartLink from '@/components/ui/smart-link';
 
 export default function Footer() {
   return (
@@ -10,6 +11,12 @@ export default function Footer() {
         <p className="text-sm text-fg-subtle">
           © {new Date().getFullYear()} {site.name}. All rights reserved.
         </p>
+        <SmartLink
+          href="/privacy"
+          className="text-sm text-fg-muted transition-colors duration-200 hover:text-accent"
+        >
+          Privacy Notice
+        </SmartLink>
         <ButtonLink href="#top" variant="secondary" size="sm">
           Back to top
           <IoArrowUp aria-hidden />
