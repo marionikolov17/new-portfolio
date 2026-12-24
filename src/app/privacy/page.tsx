@@ -107,9 +107,8 @@ export default function PrivacyPage() {
               <ul className="list-disc space-y-3 pl-6">
                 <li>
                   Statistics: Vercel discards visitor sessions after 24 hours.
-                  Recorded page views are stored for the reporting period of the
-                  hosting plan (between 1 and 24 months), and Vercel may keep
-                  them longer.
+                  Recorded page views are stored for 12 months, and Vercel may
+                  keep them longer.
                 </li>
                 <li>
                   Hosting data: for the periods Vercel sets, as described in its
