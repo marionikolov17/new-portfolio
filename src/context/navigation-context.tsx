@@ -4,6 +4,7 @@ import { createContext, useState, useContext, useCallback } from 'react';
 interface NavigationContextType {
   isNavOpen: boolean;
   toggleNav: () => void;
+  closeNav: () => void;
 }
 
 export const NavigationContext = createContext<NavigationContextType | null>(
@@ -17,12 +18,11 @@ export const NavigationProvider = ({
 }) => {
   const [isNavOpen, setIsNavOpen] = useState(false);
 
-  const toggleNav = useCallback(() => {
-    setIsNavOpen(!isNavOpen);
-  }, [isNavOpen]);
+  const toggleNav = useCallback(() => setIsNavOpen((open) => !open), []);
+  const closeNav = useCallback(() => setIsNavOpen(false), []);
 
   return (
-    <NavigationContext.Provider value={{ isNavOpen, toggleNav }}>
+    <NavigationContext.Provider value={{ isNavOpen, toggleNav, closeNav }}>
       {children}
     </NavigationContext.Provider>
   );

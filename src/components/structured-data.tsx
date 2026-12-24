@@ -1,13 +1,13 @@
 import Script from 'next/script';
+import { site } from '@/constants/site';
 
 export default function StructuredData() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: 'Mario Nikolov',
-    jobTitle: 'Software Developer',
-    description:
-      'Passionate Software Developer specializing in modern web technologies including React, Next.js, TypeScript, and Node.js.',
+    jobTitle: 'AI Application Engineer',
+    description: site.description,
     url: 'https://www.marionikolovdev.com',
     image: 'https://www.marionikolovdev.com/images/mario-for-portfolio.png',
     email: 'marionikolovdev@gmail.com',
@@ -26,11 +26,12 @@ export default function StructuredData() {
       'Full Stack Development',
       'Web Development',
       'Software Engineering',
+      'AI Engineering',
     ],
     worksFor: {
       '@type': 'Organization',
-      name: 'nibnab.ai',
-      url: 'https://www.nibnab.ai',
+      name: 'SAP',
+      url: 'https://www.sap.com',
     },
     sameAs: [
       'https://github.com/marionikolov17',
