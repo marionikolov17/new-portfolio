@@ -1,6 +1,6 @@
 # Architecture overview
 
-One Next.js app on Vercel, backed by one Supabase project. There is no separate
+One Next.js app on Vercel, backed by Supabase. There is no separate
 API service.
 
 ```mermaid
@@ -9,7 +9,8 @@ flowchart LR
     Cache -->|not cached| App[Next.js server]
     Admin -->|pages and Server Actions| App
     App -->|read and write| DB[(Supabase Postgres)]
-    App -->|verify session| Auth[Supabase Auth]
+    App -->|sign in, verify session| Auth[Supabase Auth]
+    Auth -->|one-time code| Mail[Email provider]
     Admin -->|image upload, signed URL| Storage[Supabase Storage]
     App -->|fetch and optimise images| Storage
 ```
@@ -93,11 +94,10 @@ body start at `##`.
 
 ## How it can grow
 
-| Signal                                     | Next step                                                |
-| ------------------------------------------ | -------------------------------------------------------- |
-| The post list gets long                    | Pagination and tag pages                                 |
-| Readers ask to find old posts              | Postgres full-text search                                |
-| Editing live posts in place is a problem   | A revisions table with a separate published version      |
-| Comments or a newsletter                   | New tables and policies, spam protection, privacy review |
-| A mobile app or other API consumer         | Route handlers on top of `src/lib/posts`                 |
-| Free-tier limits or pausing get in the way | Supabase Pro                                             |
+| Signal                                   | Next step                                                |
+| ---------------------------------------- | -------------------------------------------------------- |
+| The post list gets long                  | Pagination and tag pages                                 |
+| Readers ask to find old posts            | Postgres full-text search                                |
+| Editing live posts in place is a problem | A revisions table with a separate published version      |
+| Comments or a newsletter                 | New tables and policies, spam protection, privacy review |
+| A mobile app or other API consumer       | Route handlers on top of `src/lib/posts`                 |

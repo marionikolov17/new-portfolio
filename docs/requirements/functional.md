@@ -1,20 +1,35 @@
 # Functional requirements
 
+## Goal
+
+Publish written posts from an admin area, and find out whether people come back
+to read them. v1 is a success with:
+
+- at least 3 published posts, and
+- at least 10 regular readers.
+
+Vercel Web Analytics forgets a visitor after 24 hours, so it cannot count people
+who return. As a stand-in, look for at least 10 visitors a week on blog pages, four
+weeks in a row. This is only an estimate: someone who visits on three days counts
+three times. Exclude your own visits.
+
+## Priorities
+
 **Must** items define v1. **Should** items can follow shortly after launch.
 
 ## Readers
 
-| ID  | Requirement                                                                              | Priority |
-| --- | ---------------------------------------------------------------------------------------- | -------- |
-| R1  | See all published posts at `/blog`, newest first, with title, excerpt, date and tags     | Must     |
-| R2  | Read a post at `/blog/[slug]`, with headings, links, images, tables and highlighted code | Must     |
-| R3  | Get a 404 page for posts that are missing, unpublished or still drafts                   | Must     |
-| R4  | Reach the blog from the site navigation                                                  | Must     |
-| R5  | See a proper title, description and image when a post is shared                          | Must     |
-| R6  | Subscribe through an RSS feed at `/blog/rss.xml`                                         | Should   |
+| ID  | Requirement                                                                                         | Priority |
+| --- | --------------------------------------------------------------------------------------------------- | -------- |
+| R1  | See all published posts at `/blog`, newest first, with title, excerpt, date and tags                | Must     |
+| R2  | Read a post at `/blog/[slug]`, with headings, links, images, tables and highlighted code            | Must     |
+| R3  | Get a 404 page for posts that are missing, unpublished or still drafts                              | Must     |
+| R4  | Reach the blog from the site navigation                                                             | Must     |
+| R5  | See a proper title, description and image when a post is shared                                     | Must     |
+| R6  | Subscribe through an RSS feed at `/blog/rss.xml`                                                    | Should   |
+| R7  | Find posts through search engines: posts are in the sitemap and carry `BlogPosting` structured data | Must     |
 
-Published posts also appear in the sitemap (Must) and carry `BlogPosting`
-structured data (Should), so search engines can find and understand them.
+Posts use standard Markdown. No custom syntax or embeds are needed.
 
 ## Admin
 
@@ -28,6 +43,12 @@ structured data (Should), so search engines can find and understand them.
 | A6  | Publish and unpublish a post                                                     | Must     |
 | A7  | Delete a post, after confirming                                                  | Must     |
 | A8  | Get a warning before leaving with unsaved changes                                | Should   |
+
+## Writing workflow
+
+Posts are written as Markdown files on the author's PC, then pasted into the admin
+editor to add images, preview and publish. The editor is for finishing a post, not
+for starting one.
 
 ## Rules
 

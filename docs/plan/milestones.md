@@ -2,35 +2,46 @@
 
 Each milestone is one or more pull requests and leaves the site working.
 
-1. **Foundation.** Local Supabase, first migration, policies and their tests, CI.
-   _Done when_ tests prove that readers cannot see drafts or write anything.
+1. **Foundation.** Local Supabase, first migration, policies and their tests, CI,
+   the staging and production projects, and the migration workflow.
+   _Done when_ tests prove that readers cannot see drafts or write anything, and a
+   merged migration reaches both projects.
 2. **Public blog.** `/blog` and `/blog/[slug]` from seed data, the Markdown
-   renderer, metadata and sitemap.
-   _Done when_ a cached post loads without a database query.
-3. **Admin.** Route groups, sign-in, post list, editor, preview, publish and
-   delete.
+   renderer, metadata, structured data and sitemap.
+   _Done when_ a cached post loads without a database query, and its structured data
+   passes Google's Rich Results Test.
+3. **Admin.** Route groups, email provider, sign-in with a code, post list, editor,
+   preview, publish and delete. Includes the
+   [privacy notice update](../requirements/non-functional.md#privacy-notice).
    _Done when_ a published edit is visible on the next page load.
 4. **Images.** Bucket, signed uploads, cover images and inline images.
    _Done when_ a 5 MB photo uploads from the deployed site.
-5. **Launch.** Backups with a practised restore, privacy notice review, blog link
-   in the navigation, first real post.
+5. **Launch.** Practised restore, blog link in the navigation, first real post.
    _Done when_ every Must requirement is met.
 
-RSS, structured data and the unsaved-changes warning follow launch.
+RSS and the unsaved-changes warning follow launch. RSS comes first, because it gives
+readers a way to come back.
 
 The blog link comes last so that visitors never land on an empty page.
 
 ## Biggest risks
 
 - **Local Supabase in tests.** An earlier attempt at an isolated test database did
-  not work. Milestone 1 settles this before anything depends on it.
+  not work. The plan is now one shared local instance with
+  [strict rules](../architecture/testing-operations.md#tests), and milestone 1 proves
+  it before anything depends on it.
 - **Cache refresh.** Confirm early in milestone 3, on Vercel, that
   `updateTag('posts')` refreshes the list, the post and the sitemap.
 
+## Settled
+
+- **Losing up to a week of writing is acceptable**, because posts are written on the
+  author's PC first.
+- **Success** is at least 3 posts and 10 regular readers. See the
+  [goal](../requirements/functional.md#goal).
+- **Standard Markdown is enough** for the first posts. Their topics can wait.
+
 ## Open questions
 
-- What would make v1 a success: posts published, regular readers or something
-  else?
-- What are the first three posts? Writing one before milestone 2 will show which
-  Markdown features are needed.
-- Is losing up to a week of writing acceptable, or should backups run daily?
+- Which email provider sends the sign-in codes? It needs access to the domain's DNS.
+- Is the visitor estimate in the goal good enough to stand for "regular readers"?

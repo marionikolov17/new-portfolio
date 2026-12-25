@@ -84,7 +84,7 @@ with check ((select public.is_admin()));
 ```
 
 The admin role lives in the user's `app_metadata`, which users cannot edit
-themselves. Unlike a fixed user ID, it works in the local, test and production
+themselves. Unlike a fixed user ID, it works in the local, staging and production
 databases without changing the policy.
 
 ## Images
