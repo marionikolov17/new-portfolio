@@ -16,8 +16,9 @@ export default function SiteShell({ children }: { children: React.ReactNode }) {
       <Navigation />
       {/* Kept outside the transformed wrapper: a transform/filter on an
           ancestor would break `position: fixed`. */}
-      <SideRails blurred={isNavOpen} />
+      <SideRails inactive={isNavOpen} />
       <div
+        inert={isNavOpen}
         className={cn(
           'min-h-screen w-full transition duration-300 ease-in-out',
           isNavOpen && 'translate-x-32 blur-xs',

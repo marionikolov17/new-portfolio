@@ -1,11 +1,17 @@
 'use client';
+import type { Ref } from 'react';
 import { useNavigation } from '@/context/navigation-context';
 
-export default function BurgerMenuIcon() {
+export default function BurgerMenuIcon({
+  ref,
+}: {
+  ref?: Ref<HTMLButtonElement>;
+}) {
   const { isNavOpen, toggleNav } = useNavigation();
 
   return (
     <button
+      ref={ref}
       type="button"
       className={`menu h-10 w-10 ${isNavOpen ? 'opened' : ''}`}
       onClick={toggleNav}
