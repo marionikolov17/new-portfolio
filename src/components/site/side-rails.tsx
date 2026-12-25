@@ -2,15 +2,20 @@ import { site, socials } from '@/constants/site';
 import { cn } from '@/lib/cn';
 
 /** Fixed social links (left) and email (right) on large screens. */
-export default function SideRails({ blurred = false }: { blurred?: boolean }) {
+export default function SideRails({
+  inactive = false,
+}: {
+  /** Blurs the rails and blocks interaction while the menu is open. */
+  inactive?: boolean;
+}) {
   const rail = cn(
     'fixed z-10 hidden flex-col items-center transition duration-300 ease-in-out lg:flex',
-    blurred && 'blur-xs',
+    inactive && 'blur-xs',
   );
 
   return (
     <>
-      <div className={cn(rail, 'bottom-0 left-12 gap-y-4')}>
+      <div inert={inactive} className={cn(rail, 'bottom-0 left-12 gap-y-4')}>
         <ul className="flex flex-col items-center gap-y-4">
           {socials.map(({ label, href, Icon }) => (
             <li key={href}>
@@ -29,7 +34,7 @@ export default function SideRails({ blurred = false }: { blurred?: boolean }) {
         <span aria-hidden className="h-32 w-px bg-fg-muted" />
       </div>
 
-      <div className={cn(rail, 'top-0 right-12')}>
+      <div inert={inactive} className={cn(rail, 'top-0 right-12')}>
         <span aria-hidden className="h-24 w-px bg-fg-muted" />
         <a
           href={`mailto:${site.email}`}

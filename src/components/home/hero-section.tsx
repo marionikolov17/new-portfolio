@@ -10,7 +10,7 @@ export default function HeroSection() {
   return (
     <section
       id="hero"
-      className="relative flex h-screen w-full items-center overflow-hidden"
+      className="relative flex min-h-svh w-full items-center overflow-hidden py-24"
     >
       <div className="absolute inset-0 bg-gradient-to-br from-canvas via-surface to-canvas opacity-50" />
 

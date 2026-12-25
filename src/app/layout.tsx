@@ -11,6 +11,9 @@ const inter = Inter({ subsets: ['latin'] });
 
 const title = `${site.name} - ${site.role}`;
 
+// Rebuild pages daily so the copyright year in the footer stays current.
+export const revalidate = 86400;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -55,14 +58,14 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icons/favicon.ico',
     shortcut: '/icons/favicon.ico',
-    apple: '/icons/favicon.ico',
+    apple: '/icons/apple-touch-icon.png',
   },
+  // No title or description here or in `twitter`: Next fills them in from each
+  // page's own metadata. './' resolves to the current route.
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    title,
-    description: site.description,
-    url: site.url,
+    url: './',
     siteName: 'Mario Nikolov Portfolio',
     images: [
       {
@@ -76,8 +79,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title,
-    description: site.description,
     images: ['/images/opengraph.png'],
   },
 };
