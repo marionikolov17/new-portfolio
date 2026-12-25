@@ -26,6 +26,9 @@ Rules for tests that use the database:
 Running the tests removes local development data. `supabase db reset` brings back
 the seed posts.
 
+The policy tests also check that the API cannot set `published_at` or the other
+database-managed columns.
+
 Write the policy tests first, because a mistake there exposes drafts. The
 end-to-end test needs a production build because `next dev` does not cache pages. It
 reads the sign-in code from the local test mailbox.
@@ -114,7 +117,7 @@ Before launch, restore a backup once and export all posts and images.
 
 Supabase Pro starts at $25 a month and includes $10 of compute credit, which covers
 one small project. If the Supabase organisation already has a paid plan, the new
-project costs about $10 instead. Vercel Pro is already in use.
+project costs about $10 instead. The limit is $35 a month, with an alert at $30. Vercel Pro is already in use.
 
 ## Monitoring
 

@@ -2,21 +2,32 @@
 
 The numbers are proposed targets, not measurements.
 
-| ID  | Area            | Requirement                                                                                    | How to check                                   |
-| --- | --------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------- |
-| N1  | Speed           | Largest Contentful Paint under 2.5 s and layout shift under 0.1 on mobile                      | Lighthouse on a post with images and code      |
-| N2  | Reader load     | Thousands of readers a day without extra infrastructure. A cached page makes no database query | Load a post repeatedly and watch Supabase logs |
-| N3  | Freshness       | A saved change is visible on the next page load, within 10 seconds                             | End-to-end test                                |
-| N4  | Confidentiality | Draft text is never readable without the admin session, even by calling Supabase directly      | Policy tests                                   |
-| N5  | Access          | Only the admin can create, change or delete content                                            | Policy tests                                   |
-| N6  | Recovery        | Backups are required. Lose at most 7 days of work, and restore within a day                    | Practise a restore before launch               |
-| N7  | Availability    | Cached posts stay readable during a Supabase outage. The admin area may be unavailable         | Stop the local Supabase and load a cached post |
-| N8  | Accessibility   | WCAG 2.2 AA for the blog, including alt text on images and keyboard use                        | Automated checks and a manual keyboard pass    |
-| N9  | Privacy         | No cookies for readers, and their browsers never contact Supabase                              | Browser network tab on public pages            |
-| N10 | Cost            | Paid plans for Vercel and Supabase, with no other fixed cost above a few dollars a month       | Spending alerts on both                        |
-| N11 | Portability     | Posts can be exported as Markdown together with their images                                   | Export both during the restore exercise        |
+| ID  | Area            | Requirement                                                                                                                                       | How to check                                                                |
+| --- | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| N1  | Speed           | Lab targets on mobile: Largest Contentful Paint under 2.5 s and layout shift under 0.1. Real-user measurement waits until there is enough traffic | Lighthouse on a post with images and code                                   |
+| N2  | Capacity        | Handle a peak of 50 requests a second for one minute without errors. A cached page makes no database query                                        | One short load test against a local production build                        |
+| N3  | Freshness       | A saved change is visible on the next page load, within 10 seconds. If the cache refresh fails, the old page expires after an hour                | End-to-end test                                                             |
+| N4  | Confidentiality | Draft text is never readable without the admin session, even by calling Supabase directly                                                         | Policy tests                                                                |
+| N5  | Access          | Only the admin can create, change or delete content                                                                                               | Policy tests                                                                |
+| N6  | Recovery        | Backups are required. See the [recovery targets](#recovery-targets)                                                                               | Practise a restore before launch                                            |
+| N7  | Availability    | During a Supabase outage, pages and images that are already cached stay readable. Uncached ones and the admin area may fail                       | Stop the local Supabase and load a cached post                              |
+| N8  | Accessibility   | WCAG 2.2 AA for the blog, including alt text, contrast, keyboard and screen reader use                                                            | Automated checks with contrast, plus a keyboard and NVDA pass before launch |
+| N9  | Privacy         | No cookies for readers, and their browsers never contact Supabase                                                                                 | Browser network tab on public pages                                         |
+| N10 | Cost            | At most $35 a month on top of Vercel. Expected cost is about $25                                                                                  | Alert at $30                                                                |
+| N11 | Portability     | Posts can be exported as Markdown together with their images                                                                                      | Export both during the restore exercise                                     |
 
 New pages follow [DESIGN.md](../../DESIGN.md).
+
+## Recovery targets
+
+| Content               | Most that can be lost (RPO)          | Restored within (RTO) |
+| --------------------- | ------------------------------------ | --------------------- |
+| Posts in the database | 24 hours                             | 1 day                 |
+| Markdown originals    | Nothing, if the folder is synced     | 1 day                 |
+| Images                | Nothing, if the originals are synced | 1 day                 |
+
+The [backup plan](../architecture/testing-operations.md#backups) describes how these
+are met.
 
 ## Privacy notice
 

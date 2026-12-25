@@ -13,8 +13,8 @@ One table holds the posts, and one storage bucket holds the images.
 | `cover_path`, `cover_alt`  | Optional image path in the bucket. Alt text is required with it                |
 | `tags`                     | Text array. Move to its own table if tags need more than a name                |
 | `status`                   | `draft` or `published`                                                         |
-| `published_at`             | Set on the first publish                                                       |
-| `created_at`, `updated_at` | `updated_at` is set by a trigger                                               |
+| `published_at`             | Set by the database on the first publish. Not writable through the API         |
+| `created_at`, `updated_at` | Set by the database. Not writable through the API                              |
 
 ```sql
 create table public.posts (
@@ -72,7 +72,11 @@ alter table public.posts enable row level security;
 
 revoke all on public.posts from anon, authenticated;
 grant select on public.posts to anon, authenticated;
-grant insert, update, delete on public.posts to authenticated;
+grant delete on public.posts to authenticated;
+grant
+  insert (slug, title, excerpt, content, cover_path, cover_alt, tags, status),
+  update (slug, title, excerpt, content, cover_path, cover_alt, tags, status)
+on public.posts to authenticated;
 
 create policy "Anyone reads published posts" on public.posts
 for select to anon, authenticated using (status = 'published');
@@ -82,6 +86,13 @@ for all to authenticated
 using ((select public.is_admin()))
 with check ((select public.is_admin()));
 ```
+
+**Database-managed columns.** `id`, `published_at`, `created_at` and `updated_at`
+are missing from the write permissions on purpose. The API rejects any attempt to set
+them, even from the admin, so only the defaults and the trigger can. Two consequences:
+
+- Backdating a post, for example when importing an old one, needs direct SQL.
+- A new column cannot be written until its migration adds it to these permissions.
 
 The admin role lives in the user's `app_metadata`, which users cannot edit
 themselves. Unlike a fixed user ID, it works in the local and production databases without changing the policy.
