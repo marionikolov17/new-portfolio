@@ -29,3 +29,5 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/constants` - site details, experience and awards content
 
 Read [DESIGN.md](DESIGN.md) before building UI.
+
+The upcoming blog platform is described in [docs](docs/README.md).
