@@ -3,14 +3,14 @@
 Each milestone is one or more pull requests and leaves the site working.
 
 1. **Foundation.** Local Supabase, first migration, policies and their tests, CI,
-   the staging and production projects, and the migration workflow.
+   the production project, and the migration workflow.
    _Done when_ tests prove that readers cannot see drafts or write anything, and a
-   merged migration reaches both projects.
+   merged migration reaches production.
 2. **Public blog.** `/blog` and `/blog/[slug]` from seed data, the Markdown
    renderer, metadata, structured data and sitemap.
    _Done when_ a cached post loads without a database query, and its structured data
    passes Google's Rich Results Test.
-3. **Admin.** Route groups, email provider, sign-in with a code, post list, editor,
+3. **Admin.** Route groups, Resend, sign-in with a code, post list, editor,
    preview, publish and delete. Includes the
    [privacy notice update](../requirements/non-functional.md#privacy-notice).
    _Done when_ a published edit is visible on the next page load.
@@ -40,8 +40,7 @@ The blog link comes last so that visitors never land on an empty page.
 - **Success** is at least 3 posts and 10 regular readers. See the
   [goal](../requirements/functional.md#goal).
 - **Standard Markdown is enough** for the first posts. Their topics can wait.
-
-## Open questions
-
-- Which email provider sends the sign-in codes? It needs access to the domain's DNS.
-- Is the visitor estimate in the goal good enough to stand for "regular readers"?
+- **Resend** sends the sign-in codes. It needs DNS records on the domain.
+- **The visitor estimate** in the goal stands for regular readers.
+- **No staging project in v1.** See
+  [when to add one](../architecture/testing-operations.md#no-staging-project-in-v1).

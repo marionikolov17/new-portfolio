@@ -43,7 +43,7 @@ Settings:
 
 - Codes have 8 digits, expire after 10 minutes and work once.
 - A Vercel Firewall rule limits the number of requests to `/admin/login`.
-- Emails go through a dedicated email provider (SMTP). Supabase's built-in sender
+- Emails go through a [Resend](https://resend.com) (SMTP), with link tracking off. Supabase's built-in sender
   allows 2 messages an hour on every plan and is not meant for production.
 
 **The mailbox is now the key to the admin area.** Protect it, and the Supabase,

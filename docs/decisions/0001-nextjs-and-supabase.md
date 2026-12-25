@@ -18,8 +18,8 @@ database later.
 - **A separate backend service.** Adds a second deployment with no benefit at
   this size.
 
-**Cost:** A paid plan with a staging project is roughly
-[$35 a month](../architecture/testing-operations.md#cost). Posts and images are
+**Cost:** A paid plan starts at
+[$25 a month](../architecture/testing-operations.md#cost). Posts and images are
 portable, but policies, sign-in and uploads are tied to Supabase.
 
 **Revisit if:** running the database takes more effort than writing posts.
