@@ -15,8 +15,9 @@ is down.
   the whole app and replaces the `revalidate` setting in use today, so it is a
   separate migration.
 
-**Cost:** Every write must refresh the cache. All writes go through
-`src/lib/posts` and Server Actions, and edits made in the Supabase dashboard will
-not appear until the cache expires, up to a day later.
+**Cost:** Every write must refresh the cache, and that step can fail on its own. A
+one-hour expiry and a manual refresh cover this. See
+[if the refresh fails](../architecture/overview.md#if-the-refresh-fails). Edits made
+in the Supabase dashboard also take up to about an hour to appear.
 
 **Revisit if:** pages need content that differs per reader.

@@ -57,8 +57,10 @@ Implementation notes for Next.js 16.5:
 
 - The app uses `export const revalidate`, so it stays on the caching model
   without Cache Components.
-- The public client passes a custom `fetch` that sets `cache: 'force-cache'` and
-  the tag `posts`. One tag covers posts, the list, RSS and the sitemap.
+- The public client passes a custom `fetch` that sets `cache: 'force-cache'`, the tag
+  `posts` and `revalidate: 3600`. One tag covers posts, the list, RSS and the sitemap.
+- The one-hour `revalidate` is required. Without it, a `force-cache` request never
+  expires, whatever the page's own setting is.
 - `/blog/[slug]` exports `generateStaticParams`, which makes it a cached route.
 - Public pages must not read cookies, because that makes them render on every
   request.
@@ -71,6 +73,25 @@ Implementation notes for Next.js 16.5:
 2. It writes with the **admin** client, so the database policies apply too.
 3. It calls `updateTag('posts')`. The next request waits for fresh content
    instead of getting the old page.
+
+### If the refresh fails
+
+The write and the cache refresh are separate steps, so a post can be saved while
+readers still get the old page. `updateTag` only queues the refresh, and Next.js runs
+it after the action's own code has finished. A `try/catch` around the call therefore
+does not detect a failure. Recovery is kept simple:
+
+1. **The saved post stands.** It is never rolled back because of the cache.
+2. **Cached data expires after an hour.** Visits after that load the current version
+   in the background, so the old page can be served once more before it is replaced.
+3. **A "Refresh site" button** is always available in the admin area. It calls
+   `updateTag('posts')` again and is safe to repeat.
+4. **A failed save is treated as uncertain.** The editor keeps the text, says "This
+   may have been saved" and offers to reload the stored version.
+
+Unpublishing is the sensitive case, because the post stays public until the refresh
+works. After unpublishing, the admin area links to the live page so the admin can
+check that it is gone.
 
 ## Uploading an image
 
@@ -88,9 +109,12 @@ request to Supabase comes from Vercel and not from their browser.
 
 One component, built on `react-markdown` with `remark-gfm` and
 `rehype-highlight`, renders both the public page and the editor preview. Public
-pages render it on the server and send no Markdown JavaScript to readers. Raw
-HTML in posts is not rendered. The post title is the `h1`, so headings in the
-body start at `##`.
+pages render it on the server and send no Markdown JavaScript to readers. The post
+title is the `h1`, so headings in the body start at `##`.
+
+Raw HTML in posts is not rendered. The full
+[rendering policy](security.md#markdown-rendering-policy) is settled before this
+component is built.
 
 ## How it can grow
 

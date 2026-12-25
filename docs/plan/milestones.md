@@ -6,12 +6,14 @@ Each milestone is one or more pull requests and leaves the site working.
    the production project, and the migration workflow.
    _Done when_ tests prove that readers cannot see drafts or write anything, and a
    merged migration reaches production.
-2. **Public blog.** `/blog` and `/blog/[slug]` from seed data, the Markdown
+2. **Public blog.** Settle the
+   [Markdown rendering policy](../architecture/security.md#markdown-rendering-policy)
+   first. Then `/blog` and `/blog/[slug]` from seed data, the Markdown
    renderer, metadata, structured data and sitemap.
    _Done when_ a cached post loads without a database query, and its structured data
    passes Google's Rich Results Test.
 3. **Admin.** Route groups, Resend, sign-in with a code, post list, editor,
-   preview, publish and delete. Includes the
+   preview, publish, delete and the "Refresh site" button. Includes the
    [privacy notice update](../requirements/non-functional.md#privacy-notice).
    _Done when_ a published edit is visible on the next page load.
 4. **Images.** Bucket, signed uploads, cover images and inline images.
@@ -35,8 +37,11 @@ The blog link comes last so that visitors never land on an empty page.
 
 ## Settled
 
-- **Losing up to a week of writing is acceptable**, because posts are written on the
-  author's PC first.
+- **Losing a day of admin edits is acceptable**, because posts are written on the
+  author's PC first. See the
+  [recovery targets](../requirements/non-functional.md#recovery-targets).
+- **A stale page for about an hour is acceptable** if a cache refresh fails.
+- **The cost limit** is $35 a month on top of Vercel.
 - **Success** is at least 3 posts and 10 regular readers. See the
   [goal](../requirements/functional.md#goal).
 - **Standard Markdown is enough** for the first posts. Their topics can wait.

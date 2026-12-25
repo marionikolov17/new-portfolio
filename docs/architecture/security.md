@@ -41,13 +41,55 @@ read on another device.
 
 Settings:
 
-- Codes have 8 digits, expire after 10 minutes and work once.
+- The admin account uses a **private email address** that is not published anywhere,
+  including this repository. It is not the contact address on the site.
+- Codes have 10 digits, expire after 10 minutes and work once.
+- The minimum time between emails to one user stays at 60 seconds.
 - A Vercel Firewall rule limits the number of requests to `/admin/login`.
 - Emails go through a [Resend](https://resend.com) (SMTP), with link tracking off. Supabase's built-in sender
   allows 2 messages an hour on every plan and is not meant for production.
 
 **The mailbox is now the key to the admin area.** Protect it, and the Supabase,
 Vercel and GitHub accounts, with two-factor authentication.
+
+### Direct calls to Supabase
+
+Supabase Auth has its own public address, so an attacker can skip this site. The
+Vercel rule and the `ADMIN_EMAIL` check do not apply there. Only Supabase's own
+limits and settings do:
+
+| Limit                                | Default                 |
+| ------------------------------------ | ----------------------- |
+| Code requests                        | 30 per 5 minutes per IP |
+| Code attempts                        | 30 per 5 minutes per IP |
+| Emails to one user                   | 1 per 60 seconds        |
+| Emails for the project (custom SMTP) | 30 per hour             |
+
+See the [Supabase rate limits](https://supabase.com/docs/guides/auth/rate-limits).
+
+- **Guessing a code** is impractical with 10 digits and these limits.
+- **Creating an account** is blocked by disabling public sign-ups in Supabase, not by
+  `shouldCreateUser`, which the caller controls.
+- **Finding out whether an address is the admin's** may be possible from Supabase's
+  response, even though our own page does not reveal it.
+- **Blocking the admin** is the realistic attack. Someone who knows the address could
+  flood the mailbox or use up the hourly emails. Existing sessions keep working and
+  the site stays online. Keeping the address private is the main protection.
+
+An unexpected code email means someone knows the address. If it continues, change the
+address and turn on CAPTCHA in Supabase, which also covers direct calls.
+
+## Markdown rendering policy
+
+To be settled before the renderer is built in milestone 2. Turning off raw HTML is
+not enough. The policy must cover:
+
+- **Links:** which protocols are allowed.
+- **External links:** how they open and which `rel` values they get.
+- **Images:** only files from our own storage bucket. Images from other sites are not
+  used, for copyright and trust reasons.
+- **Broken images:** a missing or malformed image must not break the page.
+- **Structured data:** JSON-LD must be escaped, as `structured-data.tsx` already does.
 
 ## Rules
 
