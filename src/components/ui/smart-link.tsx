@@ -9,6 +9,8 @@ type SmartLinkProps = Omit<ComponentPropsWithoutRef<'a'>, 'href'> & {
  * One link component for every destination:
  * - external URLs open in a new tab with safe `rel`
  * - mailto:/tel: render a plain anchor
+ * - #fragments render a plain anchor, because next/link does not move the
+ *   keyboard focus point or find ids that contain percent-encoded text
  * - everything else uses next/link for client-side navigation
  */
 export default function SmartLink({ href, children, ...rest }: SmartLinkProps) {
@@ -20,7 +22,7 @@ export default function SmartLink({ href, children, ...rest }: SmartLinkProps) {
     );
   }
 
-  if (/^(mailto|tel):/.test(href)) {
+  if (/^(mailto:|tel:|#)/.test(href)) {
     return (
       <a href={href} {...rest}>
         {children}

@@ -85,6 +85,18 @@ describe('Markdown', () => {
     }
   });
 
+  it('keeps footnote links and ids identical for non-Latin labels', () => {
+    const html = render('Text[^бележка]\n\n[^бележка]: Note');
+    const label = encodeURIComponent('бележка').toLowerCase();
+    for (const id of [
+      `user-content-fn-${label}`,
+      `user-content-fnref-${label}`,
+    ]) {
+      expect(html.toLowerCase()).toContain(`href="#${id}"`);
+      expect(html.toLowerCase()).toContain(`id="${id}"`);
+    }
+  });
+
   it('does not leak the syntax tree into the HTML', () => {
     const html = render(
       '# a\n\n## b\n\n### c\n\n- [x] d\n\n> e\n\n`f` **g**\n\n---\n\n1. h',

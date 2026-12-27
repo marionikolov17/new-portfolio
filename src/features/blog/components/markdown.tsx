@@ -31,7 +31,7 @@ const components: Components = {
       <SmartLink
         {...props}
         href={href}
-        className="break-words text-accent underline underline-offset-4 transition-colors duration-200 hover:text-accent-hover"
+        className="text-accent underline underline-offset-4 transition-colors duration-200 hover:text-accent-hover"
       >
         {children}
       </SmartLink>
@@ -63,8 +63,13 @@ const components: Components = {
       )}
     />
   ),
+  // The margin reset keeps the item's block spacing from lifting the checkbox.
   input: ({ node, ...props }) => (
-    <input {...props} aria-label={props.checked ? 'Done' : 'Not done'} />
+    <input
+      {...props}
+      aria-label={props.checked ? 'Done' : 'Not done'}
+      className="my-0"
+    />
   ),
   blockquote: ({ node, ...props }) => (
     <blockquote
@@ -139,7 +144,8 @@ function Heading2({ className, ...props }: React.ComponentProps<'h2'>) {
  */
 export default function Markdown({ children }: { children: string }) {
   return (
-    <div className="space-y-6 text-lg leading-relaxed">
+    // Long words wrap, because SiteShell cuts off anything wider than the page.
+    <div className="space-y-6 text-lg leading-relaxed break-words">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeHighlight]}

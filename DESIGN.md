@@ -47,13 +47,13 @@ pills `rounded-full`.
 
 ## Components (`src/components/ui`)
 
-| Component               | When to use                                                      |
-| ----------------------- | ---------------------------------------------------------------- |
-| `Button` / `ButtonLink` | Actions. Variants `primary` (one per view), `secondary`, `ghost` |
-| `SmartLink`             | Any link. Handles external `target`/`rel`, mailto, next/link     |
-| `Tag` / `TagList`       | Static labels: technologies, topics, post tags                   |
-| `Card`                  | Bordered surface for grouped content; `interactive` for hover    |
-| `Reveal`                | The only scroll-in animation. Optional `delay`                   |
+| Component               | When to use                                                       |
+| ----------------------- | ----------------------------------------------------------------- |
+| `Button` / `ButtonLink` | Actions. Variants `primary` (one per view), `secondary`, `ghost`  |
+| `SmartLink`             | Any link. Handles external `target`/`rel`, mailto, `#`, next/link |
+| `Tag` / `TagList`       | Static labels: technologies, topics, post tags                    |
+| `Card`                  | Bordered surface for grouped content; `interactive` for hover     |
+| `Reveal`                | The only scroll-in animation. Optional `delay`                    |
 
 Site chrome (header, navigation, side rails, footer) lives in
 `src/components/site`. Page-specific sections live in `src/components/<page>`.
