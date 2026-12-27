@@ -34,15 +34,16 @@ and its secret keys.
 
 The blog uses [Supabase](https://supabase.com), which runs locally in Docker.
 
-| Command            | What it does                                                     |
-| ------------------ | ---------------------------------------------------------------- |
-| `npm run db:start` | Start the local database, sign-in, storage and mailbox           |
-| `npm run db:stop`  | Stop them and keep the data                                      |
-| `npm run db:reset` | Rebuild the database from the migrations and the seed posts      |
-| `npm run db:types` | Regenerate the TypeScript types after a migration                |
-| `npm test`         | Run all tests. **Deletes local posts**, `db:reset` restores them |
+| Command                    | What it does                                                     |
+| -------------------------- | ---------------------------------------------------------------- |
+| `npm run db:start`         | Start the local database, sign-in, storage and mailbox           |
+| `npm run db:stop`          | Stop them and keep the data                                      |
+| `npm run db:reset`         | Rebuild the database from the migrations and the seed posts      |
+| `npm run db:types`         | Regenerate the TypeScript types after a migration                |
+| `npm test`                 | Run all tests. **Deletes local posts**, `db:reset` restores them |
+| `npm run test:integration` | Run only the database tests. **Deletes local posts** too         |
 
-Stop `npm run dev` before running all tests, because both use the same database.
+Stop `npm run dev` before either test command, because they use the same database.
 
 ## Structure
 
