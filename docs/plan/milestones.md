@@ -6,10 +6,9 @@ Each milestone is one or more pull requests and leaves the site working.
    the production project, and automatic migrations.
    _Done when_ tests prove that readers cannot see drafts or write anything, and a
    merged migration reaches production.
-2. **Public blog.** Settle the
-   [Markdown rendering policy](../architecture/security.md#markdown-rendering-policy)
-   first. Then `/blog` and `/blog/[slug]` from seed data, the Markdown
-   renderer, metadata, structured data and sitemap.
+2. **Public blog.** The Markdown renderer, which follows the
+   [rendering policy](../architecture/security.md#markdown-rendering-policy). Then
+   `/blog` and `/blog/[slug]` from seed data, metadata, structured data and sitemap.
    _Done when_ a cached post loads without a database query, and its structured data
    passes Google's Rich Results Test.
 3. **Admin.** Route groups, Resend, sign-in with a code, post list, editor,

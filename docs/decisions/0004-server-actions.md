@@ -17,4 +17,4 @@ Actions accept 1 MB by default and Vercel functions 4.5 MB.
 the admin session.
 
 **Revisit if:** another client, such as a mobile app, needs the data. Add route
-handlers on top of `src/lib/posts`.
+handlers on top of `src/features/blog/posts`.

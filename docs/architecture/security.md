@@ -81,15 +81,69 @@ address and turn on CAPTCHA in Supabase, which also covers direct calls.
 
 ## Markdown rendering policy
 
-To be settled before the renderer is built in milestone 2. Turning off raw HTML is
-not enough. The policy must cover:
+The shared renderer applies these rules to the public page and the editor preview, so
+the preview shows exactly what readers get. Only the admin writes posts. The policy
+mainly limits the damage of a mistake, a careless paste or a stolen session.
 
-- **Links:** which protocols are allowed.
-- **External links:** how they open and which `rel` values they get.
-- **Images:** only files from our own storage bucket. Images from other sites are not
-  used, for copyright and trust reasons.
-- **Broken images:** a missing or malformed image must not break the page.
-- **Structured data:** JSON-LD must be escaped, as `structured-data.tsx` already does.
+One principle covers all of it: **a bad link or image is replaced where it stands, and
+never breaks the page.**
+
+### Raw HTML
+
+Raw HTML is shown as plain text, not removed, so the author notices it in the preview.
+This includes HTML comments. Because no HTML from a post is ever parsed, there is no
+separate sanitiser. Adding a plugin that parses or creates HTML, such as `rehype-raw`,
+reopens this decision.
+
+### Links
+
+Links are an allowlist. Anything not listed keeps its text but is not a link.
+
+| Address in the post                                      | Result                      |
+| -------------------------------------------------------- | --------------------------- |
+| `https://` and `http://`                                 | External link               |
+| `/path`, or a full address on this site                  | Internal link, same tab     |
+| `#fragment`                                              | Same page, for footnotes    |
+| `mailto:`                                                | Email link                  |
+| Other protocols, such as `javascript:`, `data:`, `file:` | Text only                   |
+| Relative paths, such as `notes.md` or `example.com`      | Text only, usually mistakes |
+
+Addresses are parsed as a browser would before they are judged. `//example.com` and
+`/\example.com` therefore count as external links, not as paths on this site.
+
+**External links** open in a new tab with `rel="noopener noreferrer"`, like every other
+external link here, through `SmartLink`. They do not get `nofollow`, because the
+author chooses each one. That changes if readers can ever submit content.
+
+### Images
+
+- **Only our own bucket.** Images from other sites are not used, for copyright and trust
+  reasons. They would also reveal readers' IP addresses to those sites.
+- **A post stores the path, not the address:** `![Alt text]({post id}/{file name})`, in
+  the format of the [data model](data-model.md#images). The renderer adds the bucket
+  address. Posts then work in every environment and survive a move to another host.
+- **The whole path must match that format**, with a width and height above zero.
+  Everything else is treated as a broken image, including full addresses and `..`.
+- Images go through `next/image`, so readers' browsers never contact Supabase.
+
+### Broken images
+
+- **Malformed or not allowed:** the page shows "Image unavailable" and the alt text.
+- **Correct path, but the file is missing:** the browser shows the alt text in the space
+  reserved by the size in the file name. No JavaScript is added to handle it.
+
+The bucket arrives in milestone 4. Until then no path can be valid, so every image is
+shown as unavailable.
+
+### Structured data
+
+JSON-LD is only written through the `JsonLd` component, which escapes `<` so that a
+title or excerpt cannot close the script tag.
+
+### Headings and code
+
+- `#` in a post becomes an `h2`, because the post title is the page's only `h1`.
+- An unknown code language is shown without highlighting.
 
 ## Rules
 

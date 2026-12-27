@@ -30,6 +30,7 @@ values) do not belong in components.
 | `accent` / `accent-hover`               | Links, highlighted words, tag text    |
 | `accent-strong` / `accent-strong-hover` | Filled backgrounds (primary button)   |
 | `accent-soft`                           | Tinted backgrounds (tags)             |
+| `code-string` / `code-number`           | Syntax highlighting only              |
 
 Opacity modifiers on tokens are fine (`border-accent/30`, `bg-canvas/60`).
 

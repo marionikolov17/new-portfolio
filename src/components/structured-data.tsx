@@ -1,3 +1,4 @@
+import JsonLd from '@/components/json-ld';
 import { site } from '@/constants/site';
 
 export default function StructuredData() {
@@ -56,13 +57,5 @@ export default function StructuredData() {
     },
   };
 
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        // Escape "<" so the data can never close the script tag.
-        __html: JSON.stringify(structuredData).replace(/</g, '\\u003c'),
-      }}
-    />
-  );
+  return <JsonLd data={structuredData} />;
 }
