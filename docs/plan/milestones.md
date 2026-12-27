@@ -3,7 +3,7 @@
 Each milestone is one or more pull requests and leaves the site working.
 
 1. **Foundation.** Local Supabase, first migration, policies and their tests, CI,
-   the production project, and the migration workflow.
+   the production project, and automatic migrations.
    _Done when_ tests prove that readers cannot see drafts or write anything, and a
    merged migration reaches production.
 2. **Public blog.** Settle the

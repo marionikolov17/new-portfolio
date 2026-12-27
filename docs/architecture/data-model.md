@@ -77,6 +77,7 @@ grant
   insert (slug, title, excerpt, content, cover_path, cover_alt, tags, status),
   update (slug, title, excerpt, content, cover_path, cover_alt, tags, status)
 on public.posts to authenticated;
+grant select, insert, update, delete on public.posts to service_role;
 
 create policy "Anyone reads published posts" on public.posts
 for select to anon, authenticated using (status = 'published');
@@ -93,6 +94,9 @@ them, even from the admin, so only the defaults and the trigger can. Two consequ
 
 - Backdating a post, for example when importing an old one, needs direct SQL.
 - A new column cannot be written until its migration adds it to these permissions.
+
+**`service_role`** is the role behind the secret key, which bypasses all policies. The
+app never uses it. The tests need it to set up and clear local data.
 
 The admin role lives in the user's `app_metadata`, which users cannot edit
 themselves. Unlike a fixed user ID, it works in the local and production databases without changing the policy.
