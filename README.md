@@ -12,13 +12,14 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-| Command          | What it does                 |
-| ---------------- | ---------------------------- |
-| `npm run dev`    | Start the development server |
-| `npm run build`  | Create a production build    |
-| `npm run start`  | Serve the production build   |
-| `npm run lint`   | Run ESLint                   |
-| `npm run format` | Format with Prettier         |
+| Command                | What it does                     |
+| ---------------------- | -------------------------------- |
+| `npm run dev`          | Start the development server     |
+| `npm run build`        | Create a production build        |
+| `npm run start`        | Serve the production build       |
+| `npm run lint`         | Run ESLint                       |
+| `npm run format`       | Format with Prettier             |
+| `npm run format:check` | Check the formatting, as CI does |
 
 ### Database
 
