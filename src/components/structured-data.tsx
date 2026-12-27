@@ -1,16 +1,16 @@
 import JsonLd from '@/components/json-ld';
-import { site } from '@/constants/site';
+import { site, socials } from '@/constants/site';
 
 export default function StructuredData() {
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Mario Nikolov',
+    name: site.name,
     jobTitle: site.role,
     description: site.description,
-    url: 'https://www.marionikolovdev.com',
-    image: 'https://www.marionikolovdev.com/images/mario-for-portfolio.png',
-    email: 'marionikolovdev@gmail.com',
+    url: site.url,
+    image: `${site.url}/images/mario-for-portfolio.png`,
+    email: site.email,
     nationality: 'Bulgarian',
     knowsAbout: [
       'JavaScript',
@@ -33,11 +33,7 @@ export default function StructuredData() {
       name: 'SAP',
       url: 'https://www.sap.com',
     },
-    sameAs: [
-      'https://github.com/marionikolov17',
-      'https://www.linkedin.com/in/marionikolovdev',
-      'https://www.instagram.com/marionikolov17',
-    ],
+    sameAs: socials.map(({ href }) => href),
     hasCredential: [
       {
         '@type': 'EducationalOccupationalCredential',
@@ -53,7 +49,7 @@ export default function StructuredData() {
     award: ['Best Prototype Award - SAP Innoweeks 2026'],
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': 'https://www.marionikolovdev.com',
+      '@id': site.url,
     },
   };
 

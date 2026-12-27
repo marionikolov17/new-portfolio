@@ -11,7 +11,7 @@ import {
   IoTrophyOutline,
 } from 'react-icons/io5';
 import { useNavigation } from '@/context/navigation-context';
-import useClickOutside from '@/hooks/useClickOutside';
+import useClickOutside from '@/hooks/use-click-outside';
 import { site } from '@/constants/site';
 import BurgerMenuIcon from './burger-menu-icon';
 

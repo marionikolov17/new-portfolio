@@ -1,17 +1,18 @@
 import 'server-only';
 import { cache } from 'react';
+import type { Tables } from '@/lib/supabase/database.types';
 import { createPublicSupabaseClient } from '@/lib/supabase/public';
 
-export type PostSummary = {
-  slug: string;
-  title: string;
-  excerpt: string;
-  tags: string[];
-  published_at: string;
-  updated_at: string;
-};
+/** The column allows null for drafts, but the database requires a date to publish. */
+type Published = { published_at: string };
 
-export type Post = PostSummary & { content: string };
+export type PostSummary = Pick<
+  Tables<'posts'>,
+  'slug' | 'title' | 'excerpt' | 'tags' | 'updated_at'
+> &
+  Published;
+
+export type Post = PostSummary & Pick<Tables<'posts'>, 'content'>;
 
 const SUMMARY_COLUMNS = 'slug, title, excerpt, tags, published_at, updated_at';
 
@@ -25,7 +26,7 @@ export async function getPublishedPosts(): Promise<PostSummary[]> {
     .select(SUMMARY_COLUMNS)
     .eq('status', 'published')
     .order('published_at', { ascending: false })
-    .overrideTypes<PostSummary[], { merge: false }>();
+    .overrideTypes<Published[]>();
   if (error) throw new Error('Could not load the posts', { cause: error });
   return data;
 }
@@ -44,7 +45,7 @@ export const getPublishedPost = cache(
       .eq('status', 'published')
       .eq('slug', slug)
       .maybeSingle()
-      .overrideTypes<Post, { merge: false }>();
+      .overrideTypes<Published>();
     if (error) throw new Error('Could not load the post', { cause: error });
     return data;
   },

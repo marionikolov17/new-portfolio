@@ -8,11 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The `package.json` scripts are listed in [README.md](README.md). What they don't tell you:
 
-- CI runs `format:check`, `lint`, `build` and `test` on every pull request. Prettier also checks Markdown, including this file.
+- CI runs `format:check`, `lint`, `build` and `test` on every pull request, and checks that the generated database types match the migrations. Prettier also checks Markdown, including this file.
 - `npm run build` and `npm run dev` need `npm run db:start` and a `.env.local` copied from `.env.example`.
-- Tests need Docker and `npm run db:start`. They refuse to run while `npm run dev` is running, and they **delete all local posts**. `npm run db:reset` restores the seed posts.
+- `npm run test:unit` needs neither Docker nor a database.
+- `npm run test:integration` runs only the integration tests, and `npm test` runs both. The integration tests need Docker and `npm run db:start`. They refuse to run while `npm run dev` is running, and they **delete all local posts**. `npm run db:reset` restores the seed posts.
 - Single file: `npx vitest run tests/integration/posts-policies.test.ts`
-- Single test: `npx vitest run -t "sees only published posts"`
+- Single test: `npx vitest run --project integration -t "sees only published posts"`. For a unit test use `--project unit`, because without a project the database setup runs too.
 
 ## Current state
 
@@ -27,7 +28,7 @@ Before blog work, read the relevant document in [docs](docs/README.md). When a d
 - `src/app/layout.tsx` wraps every page in `Providers` and `SiteShell`, client components that hold the menu state and render the navigation and side rails. Pages are passed through as children, so they stay server components. Each page renders its own `<main>` and `Footer`.
 - `SiteShell` applies a transform to the page content while the menu is open, which breaks `position: fixed` inside it. Fixed elements belong next to that wrapper, like `SideRails`.
 - Metadata: each page sets its own `alternates.canonical`, because one in the layout would be inherited by every route. A page that sets `openGraph` must spread the shared one from `src/constants/open-graph.ts`, because it replaces the layout's. New public routes must be added to `src/app/sitemap.ts` by hand, except posts.
-- Content lives in `src/constants`, but `src/components/structured-data.tsx` repeats some of it (employer, awards, social links). Update both.
+- Content lives in `src/constants`, but `src/components/structured-data.tsx` repeats some of it (employer, awards). Update both.
 - Write JSON-LD only through `src/components/json-ld.tsx`, which escapes it.
 - `src/app/privacy/page.tsx` states that the site has no accounts or cookies and names its data processors. Update it and its `lastUpdated` date when a change affects that.
 - Blog code lives in `src/features/blog`. Shared code in `src/components` and `src/lib` never imports from a feature, and a feature has no `index.ts` that re-exports its files. The rules are in [docs/architecture/overview.md](docs/architecture/overview.md#code-layout).
@@ -42,6 +43,7 @@ Read [DESIGN.md](DESIGN.md) before building UI. Use the semantic colour tokens f
 
 - Row-level security is the real security boundary, because Supabase exposes its own API. The app must only ever use the publishable key. The secret key is for local tests. Vercel also holds the production one, because the Supabase integration adds it: never read it.
 - Write access to `posts` is granted per column. A new column cannot be written until its migration adds it to the `insert` and `update` grants. `id`, `published_at`, `created_at` and `updated_at` are left out on purpose: only defaults and the `posts_before_write` trigger set them.
+- After a migration, run `npm run db:reset` and `npm run db:types`, and commit `src/lib/supabase/database.types.ts`. CI fails if it is out of date. Never edit it by hand.
 - The trigger also locks the slug after the first publish.
 - Merging to `main` applies migrations to production through Supabase's GitHub integration, with no further approval and no automatic rollback. Fix problems with a new migration.
 - A migration gets its own pull request, before the code that needs it, and must work with the code that is already live.

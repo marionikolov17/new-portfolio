@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     default: title,
-    template: '%s | Mario Nikolov',
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   creator: site.name,
   publisher: site.name,
   authors: [{ name: site.name }],
   keywords: [
-    'Mario Nikolov',
+    site.name,
     'AI Application Engineer',
     'Software Engineer',
     'AI Engineer',
@@ -83,8 +83,8 @@ export default function RootLayout({
         <Providers>
           <SiteShell>{children}</SiteShell>
         </Providers>
+        <Analytics />
       </body>
-      <Analytics />
     </html>
   );
 }
