@@ -20,6 +20,20 @@ Open [http://localhost:3000](http://localhost:3000).
 | `npm run lint`   | Run ESLint                   |
 | `npm run format` | Format with Prettier         |
 
+### Database
+
+The blog uses [Supabase](https://supabase.com), which runs locally in Docker. Start
+Docker first.
+
+| Command            | What it does                                                     |
+| ------------------ | ---------------------------------------------------------------- |
+| `npm run db:start` | Start the local database, sign-in, storage and mailbox           |
+| `npm run db:stop`  | Stop them and keep the data                                      |
+| `npm run db:reset` | Rebuild the database from the migrations and the seed posts      |
+| `npm test`         | Run the tests. **Deletes local posts**, `db:reset` restores them |
+
+Stop `npm run dev` before running the tests, because both use the same database.
+
 ## Structure
 
 - `src/app` - routes, metadata, sitemap and global styles
@@ -27,6 +41,8 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/components/site` - navigation, side rails and footer
 - `src/components/ui` - shared UI components
 - `src/constants` - site details, experience and awards content
+- `supabase` - local configuration, migrations and seed posts
+- `tests` - database policy tests
 
 Read [DESIGN.md](DESIGN.md) before building UI.
 

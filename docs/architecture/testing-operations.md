@@ -95,8 +95,27 @@ Exports contain drafts, so never commit them to this repository.
 There is no automatic rollback: fix problems with a new migration. If these become
 common, revisit this process.
 
-Sign-in settings and email templates are not part of migrations. Keep a checklist
-of what is set in the hosted project.
+### Setting up the production project
+
+Once, in this order:
+
+1. **Supabase:** create the project with Postgres 17, the version used locally.
+2. **Supabase:** turn off public sign-ups.
+3. **GitHub:** create an environment named `production-database`. Add yourself as a
+   required reviewer and allow only the `main` branch. Vercel already uses the name
+   `Production`, so don't reuse it.
+4. **GitHub:** add the secret `PRODUCTION_DB_URL` to that environment, not to the
+   repository. Use the **session pooler** connection string, because GitHub's runners
+   cannot reach the direct address over IPv6. Percent-encode special characters in the
+   password.
+5. **GitHub:** run the "Migrate production database" workflow by hand if migrations
+   were merged before this setup. Later ones start it by themselves.
+
+Without the reviewer in step 3, migrations are applied with no approval click.
+
+Sign-in settings and email templates are not part of migrations. The local values are
+in `supabase/config.jsonc`, and the hosted project needs the same ones. The full list
+is in [Signing in](security.md#signing-in), and is due in milestone 3.
 
 ## Backups
 

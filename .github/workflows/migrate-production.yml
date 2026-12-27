@@ -1,0 +1,41 @@
+name: Migrate production database
+
+on:
+  push:
+    branches: [main]
+    paths: ['supabase/migrations/**']
+  # To retry, or to apply migrations merged before the project existed.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two migrations at once, and never cancel one halfway.
+concurrency:
+  group: migrate-production
+  cancel-in-progress: false
+
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Its required reviewer is the approval click. The name differs from
+    # "Production", which Vercel uses for its own deployments.
+    environment: production-database
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      # The CLI targets the local database unless --remote is given.
+      - name: Apply migrations
+        env:
+          PRODUCTION_DB_URL: ${{ secrets.PRODUCTION_DB_URL }}
+        run: |
+          if [ -z "$PRODUCTION_DB_URL" ]; then
+            echo "::error::PRODUCTION_DB_URL is not set in the production-database environment."
+            exit 1
+          fi
+          npx supabase db push --yes --remote="$PRODUCTION_DB_URL"
