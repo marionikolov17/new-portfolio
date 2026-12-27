@@ -1,0 +1,53 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+@AGENTS.md
+
+## Commands
+
+The `package.json` scripts are listed in [README.md](README.md). What they don't tell you:
+
+- CI runs `format:check`, `lint`, `build` and `test` on every pull request. Prettier also checks Markdown, including this file.
+- Tests need Docker and `npm run db:start`. They refuse to run while `npm run dev` is running, and they **delete all local posts**. `npm run db:reset` restores the seed posts.
+- Single file: `npx vitest run tests/integration/posts-policies.test.ts`
+- Single test: `npx vitest run -t "sees only published posts"`
+
+## Current state
+
+The live site is a static portfolio (home page and `/privacy`). A blog with a private admin area is being added in the order given in [docs/plan/milestones.md](docs/plan/milestones.md).
+
+**The docs describe the target, not the present.** So far only the database foundation exists: the `posts` migration, its policies and the policy tests. Nothing in `src` talks to Supabase yet, and paths such as `src/lib/posts`, `src/lib/supabase`, `src/proxy.ts` and `src/app/admin` are planned. Check that a path exists before relying on it.
+
+Before blog work, read the relevant document in [docs](docs/README.md). When a decision changes, update the affected document in the same pull request as the code.
+
+## Site architecture
+
+- `src/app/layout.tsx` wraps every page in `Providers` and `SiteShell`, client components that hold the menu state and render the navigation and side rails. Pages are passed through as children, so they stay server components. Each page renders its own `<main>` and `Footer`.
+- `SiteShell` applies a transform to the page content while the menu is open, which breaks `position: fixed` inside it. Fixed elements belong next to that wrapper, like `SideRails`.
+- Metadata: each page sets its own `alternates.canonical`, because one in the layout would be inherited by every route. New public routes must be added to `src/app/sitemap.ts` by hand.
+- Content lives in `src/constants`, but `src/components/structured-data.tsx` repeats some of it (employer, awards, social links). Update both.
+- `src/app/privacy/page.tsx` states that the site has no accounts or cookies and names its data processors. Update it and its `lastUpdated` date when a change affects that.
+
+## UI
+
+Read [DESIGN.md](DESIGN.md) before building UI. Use the semantic colour tokens from `src/app/globals.css`, never raw palette colours, and the components in `src/components/ui`. `cn()` only joins class names. It does not resolve Tailwind conflicts, so passing a `className` does not reliably override a component's own classes.
+
+## Database
+
+- Row-level security is the real security boundary, because Supabase exposes its own API. The app must only ever use the publishable key. The secret key is for local tests.
+- Write access to `posts` is granted per column. A new column cannot be written until its migration adds it to the `insert` and `update` grants. `id`, `published_at`, `created_at` and `updated_at` are left out on purpose: only defaults and the `posts_before_write` trigger set them.
+- The trigger also locks the slug after the first publish.
+- Merging to `main` applies migrations to production through Supabase's GitHub integration, with no further approval and no automatic rollback. Fix problems with a new migration.
+- A migration gets its own pull request, before the code that needs it, and must work with the code that is already live.
+- Test suites share one local database. Keep them sequential, and have each suite clear its data at the start as well as at the end.
+
+## Planned blog constraints
+
+These are easy to break when building the blog. Reasons are in [docs/architecture/overview.md](docs/architecture/overview.md) and [docs/architecture/security.md](docs/architecture/security.md).
+
+- Pages and actions go through `src/lib/posts` and never query Supabase themselves.
+- Public pages are cached with `export const revalidate`, not Cache Components (`use cache`), and must not read cookies. A failed query must throw, so that an outage is not cached as a 404.
+- Changes use Server Actions, not API routes. Every action and admin page calls `requireAdmin()`. `proxy.ts` is a convenience, not a security check.
+- On the server, verify the session with `getClaims()`, not `getSession()`.
+- Raw HTML in Markdown stays disabled. Settle the Markdown rendering policy in the security document before building the renderer.
