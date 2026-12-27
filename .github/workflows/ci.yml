@@ -42,4 +42,6 @@ jobs:
       - run: npm ci
       # Applies every migration and the seed data to a new database.
       - run: npx supabase start --exclude studio,postgres-meta,imgproxy
+      - name: Check that the database types match the migrations
+        run: npm run db:types && git diff --exit-code
       - run: npm test

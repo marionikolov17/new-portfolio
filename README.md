@@ -20,14 +20,15 @@ too.
 Don't fill `.env.local` with `vercel env pull`. It can bring in the production database
 and its secret keys.
 
-| Command                | What it does                     |
-| ---------------------- | -------------------------------- |
-| `npm run dev`          | Start the development server     |
-| `npm run build`        | Create a production build        |
-| `npm run start`        | Serve the production build       |
-| `npm run lint`         | Run ESLint                       |
-| `npm run format`       | Format with Prettier             |
-| `npm run format:check` | Check the formatting, as CI does |
+| Command                | What it does                           |
+| ---------------------- | -------------------------------------- |
+| `npm run dev`          | Start the development server           |
+| `npm run build`        | Create a production build              |
+| `npm run start`        | Serve the production build             |
+| `npm run lint`         | Run ESLint                             |
+| `npm run format`       | Format with Prettier                   |
+| `npm run format:check` | Check the formatting, as CI does       |
+| `npm run test:unit`    | Run the unit tests, without a database |
 
 ### Database
 
@@ -38,9 +39,10 @@ The blog uses [Supabase](https://supabase.com), which runs locally in Docker.
 | `npm run db:start` | Start the local database, sign-in, storage and mailbox           |
 | `npm run db:stop`  | Stop them and keep the data                                      |
 | `npm run db:reset` | Rebuild the database from the migrations and the seed posts      |
-| `npm test`         | Run the tests. **Deletes local posts**, `db:reset` restores them |
+| `npm run db:types` | Regenerate the TypeScript types after a migration                |
+| `npm test`         | Run all tests. **Deletes local posts**, `db:reset` restores them |
 
-Stop `npm run dev` before running the tests, because both use the same database.
+Stop `npm run dev` before running all tests, because both use the same database.
 
 ## Structure
 

@@ -22,10 +22,13 @@ local instance serves development and testing, one at a time.
 If a component gets too many states to cover end to end, test it alone with
 [Vitest Browser Mode](https://vitest.dev/guide/browser/), which runs it in a real browser.
 
+`npm run test:unit` runs only the unit tests and needs no database. `npm test` runs both
+Vitest levels.
+
 Rules for tests that use the database:
 
 - **One at a time.** Suites and test cases never run in parallel.
-- **No development server.** The test command stops with an error if one is running.
+- **No development server.** `npm test` stops with an error if one is running.
 - **Each suite owns its data.** It clears the tables and the image bucket, then adds
   what it needs. It clears them again at the end. Clearing at the start matters most,
   because a crashed run never reaches its clean-up.
@@ -34,7 +37,7 @@ Rules for tests that use the database:
 - **Local only.** Suites delete data, so the test setup refuses to run unless the
   database address is local.
 
-Running the tests removes local development data. `supabase db reset` brings back
+Running the integration tests removes local development data. `supabase db reset` brings back
 the seed posts.
 
 The policy tests also check that the API cannot set `published_at` or the other

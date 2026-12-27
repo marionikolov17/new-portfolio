@@ -1,6 +1,7 @@
 import 'server-only';
 import { createClient } from '@supabase/supabase-js';
 import { env } from '@/lib/env';
+import type { Database } from './database.types';
 
 /** Refreshes the post list, the posts and the sitemap together. */
 export const POSTS_TAG = 'posts';
@@ -13,15 +14,19 @@ const ONE_HOUR = 3600;
  * can be cached. Next.js only caches successful responses, so an outage is not kept.
  */
 export function createPublicSupabaseClient() {
-  return createClient(env.SUPABASE_URL, env.SUPABASE_PUBLISHABLE_KEY, {
-    auth: { persistSession: false, autoRefreshToken: false },
-    global: {
-      fetch: (input, init) =>
-        fetch(input, {
-          ...init,
-          cache: 'force-cache',
-          next: { tags: [POSTS_TAG], revalidate: ONE_HOUR },
-        }),
+  return createClient<Database>(
+    env.SUPABASE_URL,
+    env.SUPABASE_PUBLISHABLE_KEY,
+    {
+      auth: { persistSession: false, autoRefreshToken: false },
+      global: {
+        fetch: (input, init) =>
+          fetch(input, {
+            ...init,
+            cache: 'force-cache',
+            next: { tags: [POSTS_TAG], revalidate: ONE_HOUR },
+          }),
+      },
     },
-  });
+  );
 }
