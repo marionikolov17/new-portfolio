@@ -149,6 +149,29 @@ title or excerpt cannot close the script tag.
 - `#` in a post becomes an `h2`, because the post title is the page's only `h1`.
 - An unknown code language is shown without highlighting.
 
+## Response headers
+
+`next.config.ts` sends these with every response:
+
+| Header                                     | Purpose                                                            |
+| ------------------------------------------ | ------------------------------------------------------------------ |
+| `Content-Security-Policy: frame-ancestors` | No site can show ours in a frame and trick the admin into clicking |
+| `Content-Security-Policy: base-uri`        | Injected HTML cannot redirect relative addresses to another site   |
+| `Content-Security-Policy: form-action`     | Forms can only be sent to this site                                |
+| `Content-Security-Policy: object-src`      | No plugins or embedded objects                                     |
+| `X-Content-Type-Options`                   | Browsers do not guess file types                                   |
+| `Referrer-Policy`                          | Other sites see only our domain, not the page the reader came from |
+| `Permissions-Policy`                       | No access to the camera, microphone or location                    |
+
+Vercel adds `Strict-Transport-Security` itself.
+
+**Scripts are not restricted.** Next.js adds inline scripts to every page. Allowing only
+those needs a new nonce for each request, which rules out
+[cached pages](../decisions/0002-cached-pages.md). Allowing all inline scripts would
+protect very little. The defence against injected scripts is therefore that posts never
+render raw HTML. The admin pages are rendered per request, so they can get a stricter
+policy with a nonce.
+
 ## Rules
 
 - Public sign-ups are disabled in Supabase. The admin account is created by hand
