@@ -165,12 +165,21 @@ title or excerpt cannot close the script tag.
 
 Vercel adds `Strict-Transport-Security` itself.
 
-**Scripts are not restricted.** Next.js adds inline scripts to every page. Allowing only
-those needs a new nonce for each request, which rules out
+**Scripts are not restricted, and nonces are not used.** Next.js adds inline scripts to
+every page. Allowing only those needs a new nonce for each request, which rules out
 [cached pages](../decisions/0002-cached-pages.md). Allowing all inline scripts would
-protect very little. The defence against injected scripts is therefore that posts never
-render raw HTML. The admin pages are rendered per request, so they can get a stricter
-policy with a nonce.
+protect very little.
+
+These headers therefore do not stop an injected script. The application does: raw HTML in
+posts is shown as text, links are an allowlist, and structured data is escaped. This is
+enough for the admin area too, because only the admin writes posts and the editor preview
+uses the same renderer.
+
+Reconsider this before:
+
+- adding third-party scripts, such as ads or embeds
+- showing content written by readers, such as comments
+- rendering raw HTML in posts
 
 ## Rules
 
