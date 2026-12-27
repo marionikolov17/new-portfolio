@@ -53,7 +53,7 @@ Stop `npm run dev` before either test command, because they use the same databas
 - `src/components/ui` - shared UI components
 - `src/features/blog` - everything specific to the blog: post queries, components and helpers
 - `src/lib/env.ts` - the environment variables, checked with Zod
-- `src/lib/supabase` - the database client for public pages
+- `src/lib/supabase` - the database client for public pages and the generated database types
 - `src/constants` - site details, experience and awards content
 - `supabase` - local configuration, migrations and seed posts
 - `tests` - unit tests and database policy tests

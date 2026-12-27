@@ -34,17 +34,17 @@ Analytics. Move both into a `(site)` route group so the admin area gets neither.
 
 ## Code layout
 
-| Path                           | Contents                                                     |
-| ------------------------------ | ------------------------------------------------------------ |
-| `src/app/(site)`               | Existing pages and the blog                                  |
-| `src/app/admin`                | Admin pages and their Server Actions                         |
-| `src/proxy.ts`                 | Refreshes the admin session, on `/admin` routes only         |
-| `src/lib/supabase`             | Two clients: public (no cookies) and admin (session cookies) |
-| `src/features/blog/components` | Post list, editor and the shared Markdown renderer           |
-| `src/features/blog/posts`      | All post queries, writes and validation                      |
-| `src/features/blog/utils`      | Helpers for the blog only, such as the link rules            |
-| `src/components`, `src/lib`    | Shared code, the site chrome and the home page               |
-| `supabase/migrations`          | Database schema and policies                                 |
+| Path                           | Contents                                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `src/app/(site)`               | Existing pages and the blog                                                                     |
+| `src/app/admin`                | Admin pages and their Server Actions                                                            |
+| `src/proxy.ts`                 | Refreshes the admin session, on `/admin` routes only                                            |
+| `src/lib/supabase`             | Two clients: public (no cookies) and admin (session cookies). Also the generated database types |
+| `src/features/blog/components` | Post list, editor and the shared Markdown renderer                                              |
+| `src/features/blog/posts`      | All post queries, writes and validation                                                         |
+| `src/features/blog/utils`      | Helpers for the blog only, such as the link rules                                               |
+| `src/components`, `src/lib`    | Shared code, the site chrome and the home page                                                  |
+| `supabase/migrations`          | Database schema and policies                                                                    |
 
 Pages and actions call `src/features/blog/posts` and never query Supabase themselves.
 This keeps the data layer replaceable.

@@ -22,13 +22,14 @@ local instance serves development and testing, one at a time.
 If a component gets too many states to cover end to end, test it alone with
 [Vitest Browser Mode](https://vitest.dev/guide/browser/), which runs it in a real browser.
 
-`npm run test:unit` runs only the unit tests and needs no database. `npm test` runs both
-Vitest levels.
+`npm run test:unit` runs only the unit tests and needs no database.
+`npm run test:integration` runs only the integration tests. `npm test` runs both.
 
 Rules for tests that use the database:
 
 - **One at a time.** Suites and test cases never run in parallel.
-- **No development server.** `npm test` stops with an error if one is running.
+- **No development server.** `npm test` and `npm run test:integration` stop with an error
+  if one is running.
 - **Each suite owns its data.** It clears the tables and the image bucket, then adds
   what it needs. It clears them again at the end. Clearing at the start matters most,
   because a crashed run never reaches its clean-up.
@@ -48,7 +49,8 @@ end-to-end test needs a production build because `next dev` does not cache pages
 reads the sign-in code from the local test mailbox.
 
 GitHub Actions runs lint, build and all tests on every pull request. The build and the
-tests each get their own fresh local Supabase.
+tests each get their own fresh local Supabase. It also checks that the generated database
+types match the migrations.
 
 ## Environments
 
@@ -111,8 +113,11 @@ Migrations are applied by
 [Supabase's GitHub integration](https://supabase.com/docs/guides/deployment/branching/github-integration),
 never from a PC or in the dashboard:
 
-1. A pull request with a migration runs against a fresh local database in CI.
-2. Merging to `main` applies it to production. There is no separate approval, so
+1. After writing a migration, run `npm run db:reset` and `npm run db:types`. Commit the
+   updated `src/lib/supabase/database.types.ts` in the same pull request as the
+   migration, because CI fails if the types are out of date.
+2. The pull request runs against a fresh local database in CI.
+3. Merging to `main` applies it to production. There is no separate approval, so
    **merge only when CI has passed**.
 
 Two rules keep this safe:

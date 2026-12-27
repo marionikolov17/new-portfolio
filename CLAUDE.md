@@ -8,12 +8,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 The `package.json` scripts are listed in [README.md](README.md). What they don't tell you:
 
-- CI runs `format:check`, `lint`, `build` and `test` on every pull request. Prettier also checks Markdown, including this file.
+- CI runs `format:check`, `lint`, `build` and `test` on every pull request, and checks that the generated database types match the migrations. Prettier also checks Markdown, including this file.
 - `npm run build` and `npm run dev` need `npm run db:start` and a `.env.local` copied from `.env.example`.
 - `npm run test:unit` needs neither Docker nor a database.
-- `npm test` also runs the integration tests, which need Docker and `npm run db:start`. They refuse to run while `npm run dev` is running, and they **delete all local posts**. `npm run db:reset` restores the seed posts.
+- `npm run test:integration` runs only the integration tests, and `npm test` runs both. The integration tests need Docker and `npm run db:start`. They refuse to run while `npm run dev` is running, and they **delete all local posts**. `npm run db:reset` restores the seed posts.
 - Single file: `npx vitest run tests/integration/posts-policies.test.ts`
-- Single test: `npx vitest run -t "sees only published posts"`
+- Single test: `npx vitest run --project integration -t "sees only published posts"`. For a unit test use `--project unit`, because without a project the database setup runs too.
 
 ## Current state
 
