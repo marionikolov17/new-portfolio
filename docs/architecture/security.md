@@ -121,8 +121,12 @@ author chooses each one. That changes if readers can ever submit content.
   reasons. They would also reveal readers' IP addresses to those sites.
 - **A post stores the path, not the address:** `![Alt text]({post id}/{file name})`, in
   the format of the [data model](data-model.md#images). The renderer adds the bucket
-  address. Posts then work in every environment and survive a move to another host.
-- **The whole path must match that format**, with a width and height above zero.
+  address, in one place.
+- **Changing the storage host:** copy all files with the same paths, check them, then
+  change the bucket address. No post is edited. Changing the address without copying the
+  files breaks every existing image. If old files must stay where they are, give new
+  paths a prefix that tells the renderer which host to use.
+- **The whole path must match the data model format**, with a width and height above zero.
   Everything else is treated as a broken image, including full addresses and `..`.
 - Images go through `next/image`, so readers' browsers never contact Supabase.
 
