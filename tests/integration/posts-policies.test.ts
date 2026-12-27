@@ -81,10 +81,10 @@ describe.each(['reader', 'user'] as const)('%s without admin role', (role) => {
 
     const byText = await clients[role]
       .from('posts')
-      .select('id', { count: 'exact' })
+      .select()
       .like('content', '%Secret%');
     expect(byText.error).toBeNull();
-    expect(byText.count).toBe(0);
+    expect(byText.data).toEqual([]);
   });
 
   it.each(['draft', 'published'])('cannot create a %s post', async (status) => {
@@ -117,6 +117,7 @@ describe('a signed-in user', () => {
       data: { role: 'admin', app_metadata: { role: 'admin' } },
     });
     expect(updated.error).toBeNull();
+
     const refreshed = await clients.user.auth.refreshSession();
     expect(refreshed.error).toBeNull();
 
