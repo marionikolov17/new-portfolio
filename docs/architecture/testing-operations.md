@@ -11,6 +11,17 @@ local instance serves development and testing, one at a time.
 | Integration | Policies as reader, non-admin and admin, for posts and image uploads               | Vitest     |
 | End-to-end  | Sign in, write, upload, publish, read, edit, unpublish. Runs on a production build | Playwright |
 
+**Component tests** depend on what the component does:
+
+- **Static components**, such as the Markdown renderer, are rendered to an HTML string
+  with `renderToStaticMarkup`. Readers get server-rendered HTML, so the HTML is what
+  matters. These tests cannot check layout or styling.
+- **Interactive components**, such as the editor, are covered by the end-to-end tests.
+  Their logic, such as validation, is kept outside the component and unit tested.
+
+If a component gets too many states to cover end to end, test it alone with
+[Vitest Browser Mode](https://vitest.dev/guide/browser/), which runs it in a real browser.
+
 Rules for tests that use the database:
 
 - **One at a time.** Suites and test cases never run in parallel.

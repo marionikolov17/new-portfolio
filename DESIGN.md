@@ -30,6 +30,7 @@ values) do not belong in components.
 | `accent` / `accent-hover`               | Links, highlighted words, tag text    |
 | `accent-strong` / `accent-strong-hover` | Filled backgrounds (primary button)   |
 | `accent-soft`                           | Tinted backgrounds (tags)             |
+| `code-string` / `code-number`           | Syntax highlighting only              |
 
 Opacity modifiers on tokens are fine (`border-accent/30`, `bg-canvas/60`).
 
@@ -46,13 +47,13 @@ pills `rounded-full`.
 
 ## Components (`src/components/ui`)
 
-| Component               | When to use                                                      |
-| ----------------------- | ---------------------------------------------------------------- |
-| `Button` / `ButtonLink` | Actions. Variants `primary` (one per view), `secondary`, `ghost` |
-| `SmartLink`             | Any link. Handles external `target`/`rel`, mailto, next/link     |
-| `Tag` / `TagList`       | Static labels: technologies, topics, post tags                   |
-| `Card`                  | Bordered surface for grouped content; `interactive` for hover    |
-| `Reveal`                | The only scroll-in animation. Optional `delay`                   |
+| Component               | When to use                                                       |
+| ----------------------- | ----------------------------------------------------------------- |
+| `Button` / `ButtonLink` | Actions. Variants `primary` (one per view), `secondary`, `ghost`  |
+| `SmartLink`             | Any link. Handles external `target`/`rel`, mailto, `#`, next/link |
+| `Tag` / `TagList`       | Static labels: technologies, topics, post tags                    |
+| `Card`                  | Bordered surface for grouped content; `interactive` for hover     |
+| `Reveal`                | The only scroll-in animation. Optional `delay`                    |
 
 Site chrome (header, navigation, side rails, footer) lives in
 `src/components/site`. Page-specific sections live in `src/components/<page>`.

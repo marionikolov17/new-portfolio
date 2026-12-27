@@ -17,7 +17,7 @@ The `package.json` scripts are listed in [README.md](README.md). What they don't
 
 The live site is a static portfolio (home page and `/privacy`). A blog with a private admin area is being added in the order given in [docs/plan/milestones.md](docs/plan/milestones.md).
 
-**The docs describe the target, not the present.** So far only the database foundation exists: the `posts` migration, its policies and the policy tests. Nothing in `src` talks to Supabase yet, and paths such as `src/lib/posts`, `src/lib/supabase`, `src/proxy.ts` and `src/app/admin` are planned. Check that a path exists before relying on it.
+**The docs describe the target, not the present.** So far these exist: the `posts` migration, its policies and their tests, and the Markdown renderer in `src/features/blog`, which no page uses yet. Nothing in `src` talks to Supabase yet, and paths such as `src/features/blog/posts`, `src/lib/supabase`, `src/proxy.ts` and `src/app/admin` are planned. Check that a path exists before relying on it.
 
 Before blog work, read the relevant document in [docs](docs/README.md). When a decision changes, update the affected document in the same pull request as the code.
 
@@ -27,7 +27,10 @@ Before blog work, read the relevant document in [docs](docs/README.md). When a d
 - `SiteShell` applies a transform to the page content while the menu is open, which breaks `position: fixed` inside it. Fixed elements belong next to that wrapper, like `SideRails`.
 - Metadata: each page sets its own `alternates.canonical`, because one in the layout would be inherited by every route. New public routes must be added to `src/app/sitemap.ts` by hand.
 - Content lives in `src/constants`, but `src/components/structured-data.tsx` repeats some of it (employer, awards, social links). Update both.
+- Write JSON-LD only through `src/components/json-ld.tsx`, which escapes it.
 - `src/app/privacy/page.tsx` states that the site has no accounts or cookies and names its data processors. Update it and its `lastUpdated` date when a change affects that.
+- Blog code lives in `src/features/blog`. Shared code in `src/components` and `src/lib` never imports from a feature, and a feature has no `index.ts` that re-exports its files. The rules are in [docs/architecture/overview.md](docs/architecture/overview.md#code-layout).
+- Unit tests mirror the folders of `src` under `tests/unit`.
 
 ## UI
 
@@ -46,8 +49,8 @@ Read [DESIGN.md](DESIGN.md) before building UI. Use the semantic colour tokens f
 
 These are easy to break when building the blog. Reasons are in [docs/architecture/overview.md](docs/architecture/overview.md) and [docs/architecture/security.md](docs/architecture/security.md).
 
-- Pages and actions go through `src/lib/posts` and never query Supabase themselves.
+- Pages and actions go through `src/features/blog/posts` and never query Supabase themselves.
 - Public pages are cached with `export const revalidate`, not Cache Components (`use cache`), and must not read cookies. A failed query must throw, so that an outage is not cached as a 404.
 - Changes use Server Actions, not API routes. Every action and admin page calls `requireAdmin()`. `proxy.ts` is a convenience, not a security check.
 - On the server, verify the session with `getClaims()`, not `getSession()`.
-- Raw HTML in Markdown stays disabled. Settle the Markdown rendering policy in the security document before building the renderer.
+- Raw HTML in Markdown stays disabled. The rendering policy in the security document covers links and images. Change it together with `src/features/blog/components/markdown.tsx` and its tests.

@@ -41,9 +41,10 @@ Stop `npm run dev` before running the tests, because both use the same database.
 - `src/components/home` - home page sections
 - `src/components/site` - navigation, side rails and footer
 - `src/components/ui` - shared UI components
+- `src/features/blog` - everything specific to the blog, so far the Markdown renderer
 - `src/constants` - site details, experience and awards content
 - `supabase` - local configuration, migrations and seed posts
-- `tests` - database policy tests
+- `tests` - unit tests and database policy tests
 
 Read [DESIGN.md](DESIGN.md) before building UI.
 

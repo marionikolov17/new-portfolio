@@ -34,18 +34,28 @@ Analytics. Move both into a `(site)` route group so the admin area gets neither.
 
 ## Code layout
 
-| Path                  | Contents                                                     |
-| --------------------- | ------------------------------------------------------------ |
-| `src/app/(site)`      | Existing pages and the blog                                  |
-| `src/app/admin`       | Admin pages and their Server Actions                         |
-| `src/proxy.ts`        | Refreshes the admin session, on `/admin` routes only         |
-| `src/lib/supabase`    | Two clients: public (no cookies) and admin (session cookies) |
-| `src/lib/posts`       | All post queries, writes and validation                      |
-| `src/components/blog` | Post list and the shared Markdown renderer                   |
-| `supabase/migrations` | Database schema and policies                                 |
+| Path                           | Contents                                                     |
+| ------------------------------ | ------------------------------------------------------------ |
+| `src/app/(site)`               | Existing pages and the blog                                  |
+| `src/app/admin`                | Admin pages and their Server Actions                         |
+| `src/proxy.ts`                 | Refreshes the admin session, on `/admin` routes only         |
+| `src/lib/supabase`             | Two clients: public (no cookies) and admin (session cookies) |
+| `src/features/blog/components` | Post list, editor and the shared Markdown renderer           |
+| `src/features/blog/posts`      | All post queries, writes and validation                      |
+| `src/features/blog/utils`      | Helpers for the blog only, such as the link rules            |
+| `src/components`, `src/lib`    | Shared code, the site chrome and the home page               |
+| `supabase/migrations`          | Database schema and policies                                 |
 
-Pages and actions call `src/lib/posts` and never query Supabase themselves. This
-keeps the data layer replaceable.
+Pages and actions call `src/features/blog/posts` and never query Supabase themselves.
+This keeps the data layer replaceable.
+
+A domain with its own data and logic gets a folder in `src/features`. The home page and
+site navigation are mostly presentation, so they stay in `src/components`. Rules:
+
+- **Imports go one way.** `src/app` uses features, and features use shared code. Shared
+  code never imports from a feature.
+- **No `index.ts` that re-exports a feature.** The editor preview runs in the browser and
+  the post queries are `server-only`, so one entry point for both could break the build.
 
 ## Reading a post
 
@@ -99,7 +109,7 @@ check that it is gone.
 2. The action verifies the session, checks the type and size, and creates a
    signed upload URL.
 3. The browser uploads straight to Supabase Storage.
-4. The editor inserts the image Markdown with its alt text.
+4. The editor inserts the image Markdown, with the path in the bucket and the alt text.
 
 The file does not pass through Vercel, which avoids the 1 MB Server Action and
 4.5 MB function limits. Readers load images through `next/image`, so the
@@ -112,9 +122,8 @@ One component, built on `react-markdown` with `remark-gfm` and
 pages render it on the server and send no Markdown JavaScript to readers. The post
 title is the `h1`, so headings in the body start at `##`.
 
-Raw HTML in posts is not rendered. The full
-[rendering policy](security.md#markdown-rendering-policy) is settled before this
-component is built.
+The [rendering policy](security.md#markdown-rendering-policy) decides which links and
+images are allowed. Raw HTML in posts is not rendered.
 
 ## How it can grow
 
@@ -124,4 +133,4 @@ component is built.
 | Readers ask to find old posts            | Postgres full-text search                                |
 | Editing live posts in place is a problem | A revisions table with a separate published version      |
 | Comments or a newsletter                 | New tables and policies, spam protection, privacy review |
-| A mobile app or other API consumer       | Route handlers on top of `src/lib/posts`                 |
+| A mobile app or other API consumer       | Route handlers on top of `src/features/blog/posts`       |

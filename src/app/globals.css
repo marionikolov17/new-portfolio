@@ -28,6 +28,10 @@
   --color-accent-strong-hover: #1d4ed8;
   --color-accent-soft: rgb(96 165 250 / 0.1);
 
+  /* Syntax highlighting only, together with accent and fg-subtle */
+  --color-code-string: #a3d9a5;
+  --color-code-number: #f0b37e;
+
   /* Motion — always apply with the motion-safe: variant */
   --animate-fade-up: fade-up 600ms cubic-bezier(0.25, 0.25, 0, 1) backwards;
   --animate-scroll-hint: scroll-hint 2s ease-in-out infinite;
@@ -67,6 +71,47 @@ body {
 ::selection {
   background-color: var(--color-accent-strong);
   color: white;
+}
+
+/* Code in blog posts. The class names come from highlight.js. */
+.hljs-comment,
+.hljs-quote,
+.hljs-meta {
+  color: var(--color-fg-subtle);
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-tag,
+.hljs-name,
+.hljs-title,
+.hljs-section {
+  color: var(--color-accent);
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition {
+  color: var(--color-code-string);
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-attr,
+.hljs-attribute,
+.hljs-built_in,
+.hljs-type,
+.hljs-deletion {
+  color: var(--color-code-number);
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
 }
 
 /* Animated burger icon (components/site/burger-menu-icon.tsx) */
