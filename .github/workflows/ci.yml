@@ -25,6 +25,9 @@ jobs:
       - run: npm ci
       - run: npm run format:check
       - run: npm run lint
+      # The build renders the blog, so it needs a database with the seed posts.
+      - run: npx supabase start --exclude studio,postgres-meta,imgproxy
+      - run: cp .env.example .env.local
       - run: npm run build
 
   test:

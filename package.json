@@ -15,6 +15,7 @@
         "db:reset": "supabase db reset"
     },
     "dependencies": {
+        "@supabase/supabase-js": "^2.121.0",
         "@vercel/analytics": "^1.5.0",
         "next": "^16.5.3",
         "react": "^19.0.0",
@@ -22,10 +23,11 @@
         "react-icons": "^5.5.0",
         "react-markdown": "^10.1.0",
         "rehype-highlight": "^7.0.2",
-        "remark-gfm": "^4.0.1"
+        "remark-gfm": "^4.0.1",
+        "server-only": "^0.0.1",
+        "zod": "^4.6.7"
     },
     "devDependencies": {
-        "@supabase/supabase-js": "^2.121.0",
         "@tailwindcss/postcss": "^4",
         "@types/node": "^22.20.8",
         "@types/react": "^19",

@@ -155,9 +155,14 @@ title or excerpt cannot close the script tag.
   with the `admin` role in `app_metadata`.
 - On the server, verify the session with `getClaims()`. `getSession()` trusts
   the cookie without checking it.
-- The app only uses the Supabase **publishable** key. The secret key bypasses
-  all policies, so it is never added to Vercel or the code. Tests use the secret key
-  of the local database only.
+- The app only uses the Supabase **publishable** key. The secret key and the older
+  `service_role` key bypass all policies, so the code never reads them. The Vercel
+  integration adds both to the project's
+  [environment variables](testing-operations.md#environment-variables) anyway, so
+  anyone who can read those can read drafts and change any post. Tests use the secret
+  key of the local database only.
+- The app reads the variables without the `NEXT_PUBLIC_` prefix, because only the server
+  contacts Supabase.
 - Supabase clients and post queries import `server-only`. The one exception is
   the browser upload, which uses a signed URL.
 - Validate all input on the server: lengths, slug format, image type and size.

@@ -44,8 +44,8 @@ Write the policy tests first, because a mistake there exposes drafts. The
 end-to-end test needs a production build because `next dev` does not cache pages. It
 reads the sign-in code from the local test mailbox.
 
-GitHub Actions runs lint, build and all tests on every pull request, with its own
-fresh local Supabase.
+GitHub Actions runs lint, build and all tests on every pull request. The build and the
+tests each get their own fresh local Supabase.
 
 ## Environments
 
@@ -58,6 +58,27 @@ fresh local Supabase.
 The admin area is disabled in previews because a write there would change real posts
 without refreshing the production cache. `requireAdmin()` and the sign-in action
 check `VERCEL_ENV`.
+
+### Environment variables
+
+Supabase's Vercel integration creates these and keeps them up to date. Its names are
+used everywhere, so do not rename them.
+
+| Variable                                               | Used by the app             |
+| ------------------------------------------------------ | --------------------------- |
+| `SUPABASE_URL`                                         | Yes                         |
+| `SUPABASE_PUBLISHABLE_KEY`                             | Yes                         |
+| `SUPABASE_ANON_KEY`                                    | No, the older public key    |
+| `SUPABASE_SECRET_KEY`, `SUPABASE_SERVICE_ROLE_KEY`     | **Never**, bypass all rules |
+| Copies of the public ones with a `NEXT_PUBLIC_` prefix | No                          |
+
+The first two must be set for both Production and Preview, because every build reads the
+posts. A build fails without them, and the live site then stays as it was.
+
+The app reads these variables only through `src/lib/env.ts`, which validates them. Add
+new ones there and to `.env.example`.
+
+Local and CI builds use `.env.example`, copied to `.env.local`.
 
 ### No staging project in v1
 

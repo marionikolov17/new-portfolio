@@ -2,9 +2,9 @@
 
 The portfolio is growing into a blog: posts are written in a private admin area
 and published on the same site. These documents describe the first version (v1).
-The database foundation is in place. The blog itself is not built yet.
+The database and the public blog pages are in place. The admin area is not built yet.
 
-**Status:** draft, 25 December 2026
+**Status:** draft, 27 December 2026
 
 ## Summary
 

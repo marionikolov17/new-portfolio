@@ -5,12 +5,20 @@ Next.js (App Router), React, TypeScript and Tailwind CSS.
 
 ## Development
 
+Start Docker first, because the blog reads from a local [database](#database).
+
 ```bash
 npm install
+cp .env.example .env.local
+npm run db:start
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). `npm run build` needs the database
+too.
+
+Don't fill `.env.local` with `vercel env pull`. It can bring in the production database
+and its secret keys.
 
 | Command                | What it does                     |
 | ---------------------- | -------------------------------- |
@@ -23,8 +31,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ### Database
 
-The blog uses [Supabase](https://supabase.com), which runs locally in Docker. Start
-Docker first.
+The blog uses [Supabase](https://supabase.com), which runs locally in Docker.
 
 | Command            | What it does                                                     |
 | ------------------ | ---------------------------------------------------------------- |
@@ -41,11 +48,13 @@ Stop `npm run dev` before running the tests, because both use the same database.
 - `src/components/home` - home page sections
 - `src/components/site` - navigation, side rails and footer
 - `src/components/ui` - shared UI components
-- `src/features/blog` - everything specific to the blog, so far the Markdown renderer
+- `src/features/blog` - everything specific to the blog: post queries, components and helpers
+- `src/lib/env.ts` - the environment variables, checked with Zod
+- `src/lib/supabase` - the database client for public pages
 - `src/constants` - site details, experience and awards content
 - `supabase` - local configuration, migrations and seed posts
 - `tests` - unit tests and database policy tests
 
 Read [DESIGN.md](DESIGN.md) before building UI.
 
-The upcoming blog platform is described in [docs](docs/README.md).
+The blog platform, which is still being built, is described in [docs](docs/README.md).
