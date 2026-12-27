@@ -113,9 +113,15 @@ common, revisit this process.
 5. Turn on email notifications for failed deployments, because these failures do not
    show up in GitHub Actions.
 
-The integration does not copy sign-in settings, email templates or seed posts. The local values are
-in `supabase/config.jsonc`, and the hosted project needs the same ones. The full list
-is in [Signing in](security.md#signing-in), and is due in milestone 3.
+The integration does not copy sign-in settings, email templates or seed posts. Copy
+only these sign-in values from `supabase/config.jsonc` to the hosted project:
+
+- Public sign-ups: off (`enable_signup`)
+- Email code length: 10 digits (`otp_length`)
+- Email code expiry: 600 seconds (`otp_expiry`)
+
+The other sign-in values in that file are for local use. The remaining production
+settings are in [Signing in](security.md#signing-in), and are due in milestone 3.
 
 ## Backups
 
