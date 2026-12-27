@@ -72,11 +72,13 @@ the hour, so delete the project afterwards.
 
 ## Releasing database changes
 
-Migrations are applied by GitHub Actions, never from a PC or in the dashboard:
+Migrations are applied by
+[Supabase's GitHub integration](https://supabase.com/docs/guides/deployment/branching/github-integration),
+never from a PC or in the dashboard:
 
 1. A pull request with a migration runs against a fresh local database in CI.
-2. After merging to `main`, a workflow waits for **one approval click** in GitHub,
-   then applies it to production.
+2. Merging to `main` applies it to production. There is no separate approval, so
+   **merge only when CI has passed**.
 
 Two rules keep this safe:
 
@@ -86,8 +88,13 @@ Two rules keep this safe:
 - **Migrations must work with the code that is already live.** Add first, switch the
   code over, and remove the old parts in a later release.
 
-The repository is public, so database credentials are stored as GitHub environment
-secrets and are available only to this workflow on `main`.
+The integration needs no database password in GitHub.
+
+**One limitation:** each migration file runs in a single transaction, so commands that
+Postgres refuses to run in one, such as `create index concurrently`, fail. A normal
+`create index` is fine at this size. If one is ever needed, run it in the Supabase SQL
+editor, then add a migration with `create index if not exists` for the other
+databases.
 
 **Data migrations** that rewrite existing rows need more care. Take an export first,
 test the migration on a local copy of it, and split large changes into batches.
@@ -97,23 +104,16 @@ common, revisit this process.
 
 ### Setting up the production project
 
-Once, in this order:
+1. Create the project with Postgres 17, the version used locally.
+2. Turn off public sign-ups.
+3. Under Project Settings > Integrations, connect this repository with `.` as the
+   working directory. Turn on "Deploy to production" for the `main` branch.
+4. Turn off "Automatic branching". It creates a billed database for each Git branch,
+   and CI already tests migrations on a fresh one.
+5. Turn on email notifications for failed deployments, because these failures do not
+   show up in GitHub Actions.
 
-1. **Supabase:** create the project with Postgres 17, the version used locally.
-2. **Supabase:** turn off public sign-ups.
-3. **GitHub:** create an environment named `production-database`. Add yourself as a
-   required reviewer and allow only the `main` branch. Vercel already uses the name
-   `Production`, so don't reuse it.
-4. **GitHub:** add the secret `PRODUCTION_DB_URL` to that environment, not to the
-   repository. Use the **session pooler** connection string, because GitHub's runners
-   cannot reach the direct address over IPv6. Percent-encode special characters in the
-   password.
-5. **GitHub:** run the "Migrate production database" workflow by hand if migrations
-   were merged before this setup. Later ones start it by themselves.
-
-Without the reviewer in step 3, migrations are applied with no approval click.
-
-Sign-in settings and email templates are not part of migrations. The local values are
+The integration does not copy sign-in settings, email templates or seed posts. The local values are
 in `supabase/config.jsonc`, and the hosted project needs the same ones. The full list
 is in [Signing in](security.md#signing-in), and is due in milestone 3.
 
@@ -140,5 +140,5 @@ project costs about $10 instead. The limit is $35 a month, with an alert at $30.
 
 ## Monitoring
 
-Vercel logs, the Supabase dashboard and GitHub's emails about failed workflows are
+Vercel logs, the Supabase dashboard and emails about failed CI runs and migrations are
 enough for v1. Add error tracking when there is enough traffic to miss problems by hand.
